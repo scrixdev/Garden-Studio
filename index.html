@@ -3638,6 +3638,9 @@ body{background:#08080D}
       if(d.error==='locked') throw new Error('Trop d’essais. Réessaie dans 15 minutes.');
       if(!d.ok) throw new Error(d.error==='config'?'Le stockage n’est pas encore configuré dans Cloudflare.':'Enregistrement impossible ('+(d.error||'erreur')+').');
       if(!Array.isArray(d.data.news) && data.news && data.news.length) throw new Error('Le worker n’est pas à jour : colle le nouveau worker.js dans Cloudflare, puis réessaie.');
+      // l'avatar en entier (m.full) n'est pas dans la réponse du worker : on garde celui qu'on avait, sinon la carte passe en gros plan
+      var oldT=Array.isArray(data.team)?data.team:[], key=function(m){ return (m&&(m.profile||m.name))||''; };
+      (Array.isArray(d.data.team)?d.data.team:[]).forEach(function(m){ if(m&&!m.full){ var o=oldT.filter(function(x){ return x&&x.full&&key(x)===key(m); })[0]; if(o){ m.full=o.full; if(!https(m.photo)||/roblox|rbxcdn/i.test(m.photo)) m.photo=o.photo; } } });
       data.games=d.data.games; data.team=d.data.team; data.hero=d.data.hero||null; data.news=Array.isArray(d.data.news)?d.data.news:[]; render();
     });
   }
@@ -6212,7 +6215,7 @@ apply();
       var b=el('div','rk-av'),q=el('div','rk-avin'),i=el('img');
       i.alt='';i.draggable=false;i.decoding='async';i.crossOrigin='anonymous';
       i.onload=function(){ c.classList.add('rk-full'); fit(i); };
-      i.onerror=function(){ c.classList.remove('rk-full'); b.remove(); };
+      i.onerror=function(){ if(i.crossOrigin){ i.removeAttribute('crossorigin'); i.src=m.full; return; } c.classList.remove('rk-full'); b.remove(); };
       i.src=m.full; q.appendChild(i);b.appendChild(q);
       var ph=c.querySelector('.m-photo'); ph.parentNode.insertBefore(b,ph.nextSibling);
       if(window.ResizeObserver) new ResizeObserver(function(){ if(i.complete&&i.naturalWidth) fit(i); }).observe(b);
