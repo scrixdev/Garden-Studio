@@ -1742,6 +1742,9 @@ body{background:#08080D}
 :is(#site,body) .member .tag.tag-pf{left:auto;right:12px}
 :is(#site,body) .member .m-go{z-index:6;bottom:auto;top:42%;font-size:11px;padding:10px 14px}
 :is(#site,body) .member .adm-ctl{z-index:6;top:44px;right:8px}
+:is(#site,body) .gs-job .adm-ctl{position:static;flex:none;gap:6px}
+:is(#site,body) .gs-job .adm-ctl .abtn{font-size:11px;padding:9px 13px}
+@media (max-width:600px){:is(#site,body) .adm-bar{flex-wrap:nowrap;justify-content:flex-start;width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none;gap:6px;padding:10px 12px}:is(#site,body) .adm-bar::-webkit-scrollbar{display:none}:is(#site,body) .adm-bar .abtn{flex:none;font-size:11px;padding:9px 12px}}
 @media (max-width:699px){:is(#site,body) .team-grid>.member{flex-basis:150px;width:150px}:is(#site,body) .member h3{font-size:18px}}
 
 /* ---------- Roblox / Portfolio = boutons comme Discord / Communauté :
@@ -6480,6 +6483,9 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
 @keyframes gs-shake{20%{translate:-7px 0}40%{translate:6px 0}60%{translate:-4px 0}80%{translate:2px 0}}
 .gs-bad{animation:gs-shake .45s ease-in-out;background-color:#ff3b5c1f!important;transition:background-color .6s}
 :is(.status,.rstatus).gs-badtxt{color:#ff6b81!important}
+:is(#site,body) .fbox.gs-bad{background-color:transparent!important}
+:is(#site,body) .fbox.gs-bad::before{background:#ff3b5c26}
+:is(#site,body) .fbox.gs-bad::after{opacity:1;inset:calc(var(--d)*-1);background:#ff6b81b3;animation:none}
 
 /* ===== Services, étapes, offres, contact simplifié (déc. 2026) : même style que le reste du site ===== */
 :is(#site,body) .gs-lead{margin:14px 0 0;max-width:640px;color:var(--r-g);font-size:15.5px;line-height:1.6}
@@ -6714,7 +6720,7 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
   scan(document.body);
 
   /* --- formulaire : coche si envoyé, tremblement si quelque chose manque --- */
-  function shake(el){ el.classList.remove('gs-bad'); void el.offsetWidth; el.classList.add('gs-bad'); clearTimeout(el._gsT); el._gsT=setTimeout(function(){ el.classList.remove('gs-bad'); },1400); }
+  function shake(el){ el=(el.closest&&el.closest('.fbox'))||el; el.classList.remove('gs-bad'); void el.offsetWidth; el.classList.add('gs-bad'); clearTimeout(el._gsT); el._gsT=setTimeout(function(){ el.classList.remove('gs-bad'); },1400); }
   window.gsForm=function(st,t,ok){
     st.classList.remove('gs-badtxt');
     if(!t) return;
