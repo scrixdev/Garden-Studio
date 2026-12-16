@@ -2945,7 +2945,7 @@ body{background:#08080D}
       <div class="team-inner">
         <h2 class="sec-title">Actualités</h2>
         <div class="kn-fil" id="newsFil" role="group" aria-label="Filtrer les actualités" hidden></div>
-        <div class="team-grid news-grid" id="newsGrid"><p class="empty">Chargement…</p></div>
+        <div class="team-grid news-grid" id="newsGrid"><div class="gs-sks" role="status" aria-label="Chargement…"><i></i><i></i><i></i></div></div>
       </div>
     </section>
   </div>
@@ -3191,7 +3191,7 @@ body{background:#08080D}
   }
   function tsReset(){ tsShow('c-ts'); if(TURNSTILE_SITEKEY){ try{ window.turnstile.reset(tsId); }catch(e){} } }
 
-  function say(t,ok){ status.classList.toggle('ok',!!ok); status.textContent=t; }
+  function say(t,ok){ status.classList.toggle('ok',!!ok); status.textContent=t; if(window.gsForm) gsForm(status,t,ok); }
   // Message d'erreur lisible selon le code renvoyé par le Worker
   function sendErr(e){
     var c=String(e&&e.message), M={
@@ -3330,7 +3330,7 @@ body{background:#08080D}
   }
   function recTsReset(){ tsShow('r-ts'); if(TURNSTILE_SITEKEY && recTs!==null){ try{ window.turnstile.reset(recTs); }catch(e){} } }
   var rSend=document.querySelector('#tab-rec .send'), rStatus=document.querySelector('#tab-rec .status');
-  function rsay(t,ok){ rStatus.classList.toggle('ok',!!ok); rStatus.textContent=t; }
+  function rsay(t,ok){ rStatus.classList.toggle('ok',!!ok); rStatus.textContent=t; if(window.gsForm) gsForm(rStatus,t,ok); }
   rSend.addEventListener('click',async function(){
     var g=function(id){ return document.getElementById(id).value.trim(); },
         name=g('r-name'), mail=g('r-mail'), discord=g('r-discord'), port=g('r-port'), exp=g('r-exp'), msg=g('r-msg'),
@@ -6332,6 +6332,90 @@ apply();
   }
   function scan(){ [].forEach.call(document.querySelectorAll('.adm-ov input[type=password]'),add); }
   new MutationObserver(scan).observe(document.body,{childList:true}); scan();
+})();
+</script>
+<style id="gs-fx">
+/* ===== Animations « pro » (déc. 2026) ===== */
+/* reflet qui suit la souris, un peu plus visible */
+:is(#site,body) :where(.card,.member,.ncard):hover{--lta:.17}
+:is(#site,body) .rk-lt{background:radial-gradient(240px circle at var(--mx,50%) var(--my,25%),#ffffff2e,transparent 62%)}
+/* description du hero : 2 lignes */
+:is(#site,body) .rk-hc p{-webkit-line-clamp:2}
+/* chiffres : largeur fixe pendant qu'ils défilent */
+:is(#site,body) :is(.rk-hm,.rk-meta) b{font-variant-numeric:tabular-nums}
+/* titres de section : apparition de gauche à droite */
+@keyframes gs-wipe{from{clip-path:inset(-20% 100% -20% 0);filter:blur(5px)}to{clip-path:inset(-20% -10% -20% 0);filter:blur(0)}}
+.rk-js :is(#site,body) .sec-title.rev.rk-in{animation:rk-rise .7s var(--r-ease) backwards,gs-wipe .9s .05s var(--r-ease) backwards}
+:is(#site,body) .sec-title:not(.rev){animation:gs-wipe .9s .05s var(--r-ease) backwards}
+/* chargement : cartes grises avec un reflet qui passe */
+.gs-sks{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:18px;min-width:0;width:100%}
+.gs-sks i{height:260px;background:linear-gradient(105deg,transparent 30%,#ffffff12 50%,transparent 70%) -150% 0/60% 100% no-repeat,#15151f;
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);animation:gs-shine 1.4s linear infinite}
+.gs-sks i:nth-child(2){animation-delay:.15s}.gs-sks i:nth-child(3){animation-delay:.3s}
+@keyframes gs-shine{to{background-position:250% 0,0 0}}
+/* flèche des boutons « En savoir plus » */
+.gs-arr{display:inline-block;width:.55em;height:.55em;margin-left:.6em;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg;translate:-2px 0;transition:translate .25s cubic-bezier(.3,1.4,.5,1)}
+a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
+/* formulaire : coche animée + champ qui tremble */
+.gs-ok{display:inline-block;width:1.1em;height:1.1em;margin-right:.45em;vertical-align:-.2em}
+.gs-ok path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:gs-draw .5s .1s ease-out forwards}
+.gs-ok circle{fill:none;stroke:currentColor;stroke-width:2;opacity:.35}
+@keyframes gs-draw{to{stroke-dashoffset:0}}
+@keyframes gs-shake{20%{translate:-7px 0}40%{translate:6px 0}60%{translate:-4px 0}80%{translate:2px 0}}
+.gs-bad{animation:gs-shake .45s ease-in-out;background-color:#ff3b5c1f!important;transition:background-color .6s}
+:is(.status,.rstatus).gs-badtxt{color:#ff6b81!important}
+@media (prefers-reduced-motion:reduce){.gs-sks i,.gs-ok path,.gs-bad,:is(#site,body) .sec-title{animation:none!important}.gs-ok path{stroke-dashoffset:0}.gs-arr{transition:none}}
+</style>
+<script id="gs-fx-js">
+/* Animations « pro » : chiffres qui défilent, flèches des boutons, coche/tremblement du formulaire */
+(function(){
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- chiffres qui comptent jusqu'au vrai nombre (« 1,2 Md », « 3 k », « 98 % », « 1 234 ») --- */
+  function parse(t){
+    var m=/^([\d   ,.]*\d)([\s\S]*)$/.exec(t); if(!m) return null;
+    var n=m[1], dm=/([,.])(\d{1,2})$/.exec(n), dec=dm?dm[1]:'', d=dm?dm[2].length:0;
+    var sm=/[   ,.]/.exec(dec?n.slice(0,-d-1):n), sep=sm?sm[0]:'';
+    var v=parseFloat(n.replace(/[^\d,.]/g,'').split(sep||'\u0000').join('').replace(dec||'\u0000','.'));
+    return isFinite(v)&&v>0?{v:v,d:d,dec:dec,sep:sep,suf:m[2]}:null;
+  }
+  function fmt(x,p){ var s=x.toFixed(p.d).split('.'); if(p.sep) s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,p.sep); return s[0]+(p.d?p.dec+s[1]:'')+p.suf; }
+  function count(b){
+    if(calm||b._gs) return; var t=b.textContent, p=parse(t); if(!p) return;
+    b._gs=1; var t0=performance.now();
+    (function step(now){ var k=Math.min(1,(now-t0)/1100), e=1-Math.pow(1-k,3);
+      if(k<1){ b.textContent=fmt(p.v*e,p); requestAnimationFrame(step); } else { b.textContent=t; b._gs=0; } })(t0);
+  }
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); count(e.target); } }); },{threshold:.6}):null;
+  function nums(root){ return root.querySelectorAll?root.querySelectorAll('.rk-hm b,.rk-meta b'):[]; }
+  function scan(n){
+    if(!n||n.nodeType!==1) return;
+    nums(n).forEach(function(b){ if(b.closest('.rk-slide')) return; if(io) io.observe(b); });
+    if(n.matches('a.brush.more')) arrow(n); n.querySelectorAll('a.brush.more').forEach(arrow);
+    if(n.matches('.rk-slide.on')) nums(n).forEach(count);
+    n.querySelectorAll('.rk-slide.on').forEach(function(s){ nums(s).forEach(count); });
+  }
+  /* --- petite flèche qui glisse sur « En savoir plus » --- */
+  function arrow(a){ if(a.querySelector('.gs-arr')) return; var i=document.createElement('i'); i.className='gs-arr'; i.setAttribute('aria-hidden','true'); a.appendChild(i); }
+  new MutationObserver(function(ms){ ms.forEach(function(m){
+    if(m.type==='attributes'){ var s=m.target; if(s.classList.contains('rk-slide')&&s.classList.contains('on')&&!(m.oldValue||'').split(' ').includes('on')) nums(s).forEach(count); }
+    else m.addedNodes.forEach(scan);
+  }); }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+  scan(document.body);
+
+  /* --- formulaire : coche si envoyé, tremblement si quelque chose manque --- */
+  function shake(el){ el.classList.remove('gs-bad'); void el.offsetWidth; el.classList.add('gs-bad'); clearTimeout(el._gsT); el._gsT=setTimeout(function(){ el.classList.remove('gs-bad'); },1400); }
+  window.gsForm=function(st,t,ok){
+    st.classList.remove('gs-badtxt');
+    if(!t) return;
+    var box=st.closest('.ccard,.cform,section')||document.body;
+    if(ok){
+      st.insertAdjacentHTML('afterbegin','<svg class="gs-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>');
+    } else if(!/…$/.test(t)){
+      st.classList.add('gs-badtxt');
+      setTimeout(function(){ var a=document.activeElement; if(calm) return; shake(a&&a.matches&&a.matches('input,textarea,select')&&box.contains(a)?a:st); },0);
+    }
+  };
 })();
 </script>
 </body>
