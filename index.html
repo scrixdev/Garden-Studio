@@ -6659,6 +6659,16 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
 .gs-back svg{width:16px;height:16px}
 .gs-otags{display:flex;flex-wrap:wrap;gap:8px;margin:0}
 .gs-ot{margin:16px 0 0;font-size:clamp(38px,5vw,58px);line-height:.95}
+#contact:has(#tab-rec.gs-open){padding-top:0!important}
+#tab-rec.gs-open .gs-ov{margin-top:0}
+.gs-ohero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:min(560px,72vh);margin:0 calc(50% - 50vw);padding:110px max(20px,calc(50vw - 50%)) 44px;overflow:hidden}
+.gs-ohero::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--hbg,linear-gradient(135deg,#1c1c2a,#08080D)) center/cover;filter:brightness(.62) saturate(.85);transform:scale(1.04);animation:gs-hz 1.2s cubic-bezier(.2,.7,.2,1) both}
+.gs-ohero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#08080D 0,#08080Dcc 28%,#08080D33 70%,#08080D88),linear-gradient(90deg,#08080Daa,transparent 60%)}
+.gs-ohero .gs-back{margin-bottom:auto}
+.gs-ohero .gs-otags{margin-top:60px}
+.gs-ohero .gs-ot{font-size:clamp(40px,7vw,84px);text-shadow:0 4px 30px #0009}
+@keyframes gs-hz{from{transform:scale(1.12);opacity:0}}
+@media (prefers-reduced-motion:reduce){.gs-ohero::before{animation:none}}
 .gs-ocols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
 .gs-oc{padding:22px 22px 18px}
 .gs-oc h4{margin:0 0 12px;font-size:20px}
@@ -6792,9 +6802,12 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
   var lines=function(t){ return String(t||'').split('\n').map(function(x){ return x.replace(/^\s*[-•]\s*/,'').trim(); }).filter(Boolean); };
   var fill=function(j){
     var o=ov.querySelector('.gs-offer'), tg=mk('p','gs-otags'), tx=mk('div','gs-otext'), h=mk('h4','gs-oform');
+    var back=ov.querySelector('.gs-back'), hero=mk('div','gs-ohero'), vp=document.querySelector('video.bg[poster]'), bg=j.img||(vp&&vp.poster);
     o.innerHTML='';
+    // bandeau : image de l'offre, sinon l'image d'accueil du site
+    if(bg) hero.style.setProperty('--hbg','url('+JSON.stringify(bg)+')');
     [[j.pay,'rk-tag w'],[j.domain,'rk-tag'],[j.place,'rk-tag']].forEach(function(x){ if(x[0]) tg.appendChild(mk('span',x[1],x[0])); });
-    o.appendChild(tg); o.appendChild(mk('h3','gs-ot',j.title));
+    hero.appendChild(back); hero.appendChild(tg); hero.appendChild(mk('h3','gs-ot',j.title)); o.appendChild(hero);
     var par=function(title,t){ var l=lines(t); if(!l.length) return; tx.appendChild(mk('h4',null,title)); l.forEach(function(x){ tx.appendChild(rich(mk('p'),x)); }); };
     var list=function(title,t){ var l=lines(t); if(!l.length) return; tx.appendChild(mk('h4',null,title)); var u=mk('ul'); l.forEach(function(x){ u.appendChild(rich(mk('li'),x)); }); tx.appendChild(u); };
     par('Garden Studio',j.about||'Garden Studio est un studio indépendant : on crée nos propres jeux Roblox, des jeux pour les créateurs et les marques, et des sites et des applis.');
@@ -6813,6 +6826,8 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
   var close=function(){ ov.hidden=true; rec.classList.remove('gs-open'); go(jobs); };
   ov.querySelector('.gs-back').addEventListener('click',function(){ if(history.state&&history.state.gsOffer) history.back(); else close(); });
   window.addEventListener('popstate',function(){ if(rec.classList.contains('gs-open')) close(); });
+  // changer de page ferme l'offre, sinon les onglets Contact / Recrutement restent cachés au retour
+  window.addEventListener('hashchange',function(){ ov.hidden=true; rec.classList.remove('gs-open'); });
 })();
 </script>
 </body>
