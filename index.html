@@ -3056,6 +3056,20 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
 .ap-todo>b{margin-left:auto;color:var(--mute);font-size:12px;font-weight:500;opacity:0;transition:opacity .2s}
 .ap-todo:hover>b{opacity:1}
 .ap-ft{display:flex;margin-top:16px}
+/* cartes à gauche, Activité et À compléter à droite */
+.ap.ap-cut{width:min(1180px,100%)}
+.ap-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.ap-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ap-side .ap-box{margin-top:0}
+.ap-ev>span:not(.ap-aic){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap-ev em{font-style:italic;font-weight:600;color:#fff}
+.ap-ev time{flex:none;font-size:11.5px;color:var(--mute);white-space:nowrap}
+.ap-aic{flex:none;width:28px;height:28px;display:grid;place-items:center;background:#ffffff0d;color:#d6d6e4;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);transition:background .25s}
+.ap-ev:hover .ap-aic{background:#ffffff1c;color:#fff}
+.ap .ap-aic svg{width:15px;height:15px}
+.ap-none{margin:0;color:var(--mute);font-size:13px}
+@media (max-width:980px){.ap-body{grid-template-columns:minmax(0,1fr)}.ap-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ap-side{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.ap,.ap *{animation:none!important;transition:none!important}}
 @media (max-width:700px){
   .ap>.ap-in{padding:22px 16px 16px}
@@ -3140,6 +3154,10 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
 :is(#site,body) .rk-vw .rk-up{translate:0 0;color:inherit}
 :is(#site,body) .rk-vw::after{background:conic-gradient(from var(--ang),transparent 0 45%,#5ab8ff 88%,#e0f2ff 100%),#5ab8ff38}
 :is(#site,body) .card .stats .live::before{vertical-align:-3.4px}
+/* cartes de jeux : au survol, seulement la description (chiffres sur la page du jeu) */
+:is(#site,body) :is(.games,.rk-all,.rk-recs,.gs-poles) .card .stats{display:none}
+:is(#site,body) :is(.games,.rk-all,.rk-recs,.gs-poles) .card p.clamp{overflow:hidden}
+:is(#site,body) :is(.games,.rk-all,.rk-recs,.gs-poles) .card:is(:hover,:focus-within) p.clamp{max-height:4.2em}
 /* « .rk-meta span » (page du jeu) transforme le rond en flex avec un espace : on force le centrage du pouce partout */
 :is(#site,body) span.rk-upw{display:inline-flex;align-items:center;justify-content:center;gap:0;padding:0}
 @media (max-width:520px){:is(#site,body) .rk-best .rk-bm span:has(.rk-up){display:inline-flex;align-items:center}}
@@ -4883,7 +4901,20 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
       b.addEventListener('pointermove',function(e){ var r=b.getBoundingClientRect(); b.style.setProperty('--mx',(e.clientX-r.left)+'px'); b.style.setProperty('--my',(e.clientY-r.top)+'px'); });
       grid.appendChild(b);
     });
-    IN.appendChild(grid);
+    var body=el('div','ap-body'), side=el('div','ap-side');
+    body.appendChild(grid); body.appendChild(side); IN.appendChild(body);
+
+    // activité : ce que les données disent vraiment (actus datées + dernier jeu de la liste)
+    function since(t){ var d=Math.max(0,Math.floor((Date.now()-t)/864e5)); return d===0?'Aujourd’hui':d<31?d+' j':Math.floor(d/30)+' mois'; }
+    var acts=N.map(function(n){ return {t:Date.parse(n.date||''),n:n}; }).filter(function(x){ return x.t; }).sort(function(a,b){ return b.t-a.t; }).slice(0,3)
+      .map(function(x){ return ['<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10"/>','Actu : ',x.n.title||'',since(x.t),'#actualites']; });
+    var lg=G[G.length-1]; if(lg) acts.unshift(['<rect x="2" y="7" width="20" height="11" rx="3"/><path d="M7 11v3M5.5 12.5h3"/>','Dernier jeu : ',lg.name||'','','#jeux']);
+    var ab=el('div','ap-box ap-cut'), ai=el('div','ap-in'); ai.appendChild(el('h2',null,'Activité'));
+    if(acts.length) acts.forEach(function(x){ var l=el('a','ap-todo ap-ev'); l.href=x[4]; var ic=el('span','ap-aic'); ic.innerHTML=sv(x[0]); l.appendChild(ic);
+      var tx=el('span',null,x[1]); tx.appendChild(el('em',null,x[2])); l.appendChild(tx); if(x[3]) l.appendChild(el('time',null,x[3]));
+      l.addEventListener('click',function(e){ e.preventDefault(); close(); location.hash=x[4]; }); ai.appendChild(l); });
+    else ai.appendChild(el('p','ap-none','Rien de récent'));
+    ab.appendChild(ai); side.appendChild(ab);
 
     // à compléter : ce qui manque vraiment dans les données
     var own=G.filter(function(g){ return !String(g.dev||'').trim(); }), todo=[];
@@ -4898,7 +4929,7 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
     if(todo.length) todo.forEach(function(x){ var l=el('a','ap-todo'); l.href=x[1]; l.appendChild(el('i')); l.appendChild(el('span',null,x[0])); l.appendChild(el('b',null,'Voir'));
       l.addEventListener('click',function(e){ e.preventDefault(); close(); location.hash=x[1]; }); bi.appendChild(l); });
     else bi.appendChild(dot('Tout est complet'));
-    box.appendChild(bi); IN.appendChild(box);
+    box.appendChild(bi); side.appendChild(box);
 
     var ft=el('div','ap-ft'), q=el('button','ap-b ap-ghost'); q.type='button';
     q.innerHTML=sv('<path d="M14 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-3M9 12h12M18 9l3 3-3 3"/>'); q.appendChild(el('span',null,'Quitter l’admin'));
