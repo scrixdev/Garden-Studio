@@ -3018,7 +3018,9 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
 .ap-mfan{display:flex;align-items:flex-end;height:34px;padding-right:4px;perspective:160px;perspective-origin:20% 50%}
 .ap-mfan i{position:relative;z-index:var(--n);width:25px;aspect-ratio:3/4;margin-left:-8px;background:var(--u) 50% 50%/auto 100% no-repeat,#1c1c27;
   transform-origin:50% 100%;transform:rotateY(-30deg) scale(calc(1 - (var(--last) - var(--n))*.08));filter:brightness(calc(1 - (var(--last) - var(--n))*.2));
-  clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px);transition:margin .45s var(--ap-e),transform .45s var(--ap-e),filter .3s}
+  clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px);transition:margin .45s var(--ap-e),transform .45s var(--ap-e),filter .3s,opacity .22s,translate .22s}
+.ap-mfan i.sw{opacity:0;translate:0 -5px}
+.ap-mfan i.cur{translate:0 -4px;filter:brightness(1.12)}   /* carte dont l'image est en fond */   /* changement de jeu dans la case Jeux */
 .ap-mfan i:first-child{margin-left:0}
 .ap-tile:is(:hover,:focus-visible) .ap-mfan i:not(:first-child){margin-left:-4px}
 .ap-tile:is(:hover,:focus-visible) .ap-mfan i{transform:rotateY(-20deg) scale(calc(1 - (var(--last) - var(--n))*.06));filter:brightness(calc(1 - (var(--last) - var(--n))*.12))}
@@ -4875,12 +4877,20 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
     function mfan(L){ var f=el('span','ap-mfan'); f.style.setProperty('--last',L.length-1);
       L.forEach(function(u,k){ var i=el('i'); i.style.setProperty('--n',k); i.style.setProperty('--u',img(u)); f.appendChild(i); }); return f; }
     function dot(t){ return el('span','ap-dot',t); }
+    // le fond montre les images des cartes une par une (la carte affichée ressort) ; après la 4e, les cartes passent aux 4 suivantes, en boucle
+    function fanDrive(L){ return function(box,s){ var f=s.querySelector('.ap-mfan'), n=L.length; if(!f||n<2) return; var cards=f.children, p=0; cards[0].classList.add('cur');
+      timers.push(setInterval(function(){
+        box.children[p].classList.remove('on'); if(cards[p%4]) cards[p%4].classList.remove('cur');
+        p=(p+1)%n; box.children[p].classList.add('on');
+        if(p%4===0&&n>4){ var g=p; [].forEach.call(cards,function(c,i){ setTimeout(function(){ c.classList.add('sw'); setTimeout(function(){ c.style.setProperty('--u',img(L[(g+i)%n])); c.classList.remove('sw'); },220); },i*70); }); }
+        if(cards[p%4]) cards[p%4].classList.add('cur');
+      },3000)); }; }
     var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
     var G=data.games||[], T=data.team||[], N=data.news||[], J=data.jobs||JOBS0||[];
-    var lastG=G.slice(-4).reverse().map(function(g){ return https(g.image); }).filter(Boolean);
+    var allG=G.slice().reverse().map(function(g){ return https(g.image); }).filter(Boolean), lastG=allG.slice(0,4);   // du plus récent au plus ancien
     var founders=T.filter(function(t){ return t.group==='founder'; }).map(function(t){ return https(t.photo); }).filter(Boolean);
     var vp=document.querySelector('video.bg[poster]'), poster=vp?vp.poster:'';
-    var heroImgs=[].map.call(document.querySelectorAll('.rk-hero .rk-slide img'),function(i){ return https(i.src); }).filter(Boolean).slice(0,3);
+    var heroImgs=[].map.call(document.querySelectorAll('.rk-hero .rk-slide'),function(sl){ var i=sl.querySelector('.rk-hbg img')||sl.querySelector('img'); return i&&https(i.currentSrc||i.src); }).filter(function(u,k,a){ return u&&a.indexOf(u)===k; }).slice(0,3);   // une image (le fond) par diapo du hero
     var nimg=0, svcBg=[]; SVC.forEach(function(x){ var l=svcImgs(x[0]); nimg+=l.length; if(l[0]) svcBg.push(l[0]); });
     var last=0; N.forEach(function(n){ var t=Date.parse(n.date||''); if(t>last) last=t; });
     var days=last?Math.max(0,Math.floor((Date.now()-last)/864e5)):-1;
@@ -4893,10 +4903,12 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
     var go='<path d="M5 12h14M13 6l6 6-6 6"/>', plus='<path d="M12 5v14M5 12h14"/>';
     var sub;
     var tiles=[
-      {n:G.length,t:'Jeux',bg:lastG,sub:function(s){ if(lastG.length){ s.appendChild(mfan(lastG)); if(G.length>lastG.length) s.appendChild(el('span',null,'+'+(G.length-lastG.length))); } else s.textContent='Aucun jeu'; },
+      {n:G.length,t:'Jeux',bg:allG,sub:function(s){ if(lastG.length){ s.appendChild(mfan(lastG)); if(G.length>lastG.length) s.appendChild(el('span',null,'+'+(G.length-lastG.length))); } else s.textContent='Aucun jeu'; },
+       drive:fanDrive(allG),
        to:'#jeux',add:function(){ modal('games'); },at:'Ajouter un jeu'},
-      {n:T.length,t:'Équipe',bg:founders,team:true,sub:function(s){ var th=el('span','ap-th'); T.slice(0,4).forEach(function(m){ var i=el('i'); if(https(m.photo)) i.style.backgroundImage=img(m.photo); th.appendChild(i); });
-         if(T.length){ s.appendChild(th); if(T.length>4) s.appendChild(el('span',null,'+'+(T.length-4))); } else s.textContent='Aucun membre'; },
+      {n:T.length,t:'Équipe',bg:founders,team:true,sub:function(s){ var fc=founders.slice(0,4);   // une carte par fondateur, comme Jeux et Hero
+         if(fc.length){ s.appendChild(mfan(fc)); if(T.length>fc.length) s.appendChild(el('span',null,'+'+(T.length-fc.length))); } else s.textContent=T.length?T.length+' membre'+(T.length>1?'s':''):'Aucun membre'; },
+       drive:fanDrive(founders.slice(0,4)),
        to:'#equipe',add:function(){ modal('team'); },at:'Ajouter un membre'},
       {n:N.length,t:'Actus',bg:poster?[poster]:[],sub:function(s){ s.textContent=N.length?(ago||N.length+' actu'+(N.length>1?'s':'')):'Aucune actu'; },
        to:'#actualites',add:function(){ newsModal(); },at:'Écrire une actu'},
@@ -4904,7 +4916,7 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
        to:'#recrutement',add:function(){ jobModal(); },at:'Nouvelle offre'},
       {n:nimg,t:'Services',bg:svcBg,sub:function(s){ s.textContent=SVC.length+' pôles'; },
        to:'#services',add:svcModal,at:'Ajouter des images'},
-      {n:null,t:'Hero',bg:heroImgs,sub:function(s){ if(heroImgs.length) s.appendChild(mfan(heroImgs)); s.appendChild(dot('En ligne')); },
+      {n:null,t:'Hero',bg:heroImgs,sub:function(s){ if(heroImgs.length) s.appendChild(mfan(heroImgs)); }, drive:fanDrive(heroImgs),
        to:'#accueil',add:heroModal,at:'Changer le hero'}
     ];
     var grid=el('div','ap-grid');
@@ -4912,12 +4924,12 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
       var b=el('div','ap-tile ap-cut'), w=el('div','ap-in'), bg=el('span','ap-bg'+(t.team?' ap-team':'')), top=el('div','ap-t1'), a=el('button','ap-b ap-alt ap-add');
       b.setAttribute('role','button'); b.tabIndex=0; b.style.setProperty('--i',i);
       t.bg.forEach(function(u,k){ var s=el('span'); s.style.backgroundImage=img(u); if(!k) s.className='on'; bg.appendChild(s); });
-      if(t.bg.length>1&&!still) (function(box){ var j=0; setTimeout(function(){ timers.push(setInterval(function(){ box.children[j].classList.remove('on'); j=(j+1)%box.children.length; box.children[j].classList.add('on'); },3500)); },i*600); })(bg);
+      if(t.bg.length>1&&!still&&!t.drive) (function(box){ var j=0; setTimeout(function(){ timers.push(setInterval(function(){ box.children[j].classList.remove('on'); j=(j+1)%box.children.length; box.children[j].classList.add('on'); },3500)); },i*600); })(bg);
       w.appendChild(bg); w.appendChild(el('span','ap-glow'));
       a.type='button'; a.title=t.at; a.setAttribute('aria-label',t.at); a.innerHTML=sv(plus); top.appendChild(a); w.appendChild(top);
       if(t.n!=null){ var nm=el('span','ap-num',String(t.n)); nm.dataset.n=t.n; w.appendChild(nm); }
       var lb=el('div','ap-lbl',t.t); lb.insertAdjacentHTML('beforeend',sv(go,'ap-go')); w.appendChild(lb);
-      sub=el('div','ap-sub'); t.sub(sub); w.appendChild(sub);
+      sub=el('div','ap-sub'); t.sub(sub); w.appendChild(sub); if(t.drive&&!still) t.drive(bg,sub);
       b.appendChild(w);
       function open(){ close(); location.hash=t.to; }
       b.addEventListener('click',function(e){ if(e.target.closest('.ap-add')) return; open(); });
