@@ -1314,7 +1314,7 @@ body{background:#08080D}
 :is(#site,body) .rk-hth:hover .rk-htx b{transform:scale(1.06)}
 :is(#site,body) .rk-hnum{position:relative;z-index:2;font:italic 800 36px/1 var(--r-disp);color:transparent;-webkit-text-stroke:1.5px #ffffff4d;transition:-webkit-text-stroke-color .3s}
 :is(#site,body) .rk-hth:is(:hover,.on) .rk-hnum{-webkit-text-stroke-color:#fff}
-:is(#site,body) .rk-hth>i{position:absolute;left:0;right:0;bottom:0;z-index:5;height:3px;background:#ffffff14;opacity:0;transition:opacity .3s}
+:is(#site,body) .rk-hth>i{position:absolute;left:0;right:0;bottom:0;z-index:5;height:3px;background:#ffffff14;opacity:0;transition:opacity .3s;clip-path:polygon(0 0,calc(100% - var(--cut) + 3px) 0,calc(100% - var(--cut)) 100%,0 100%)} /* la barre suit le coin coupé du cadre au lieu de dépasser */
 :is(#site,body) .rk-hth.on>i{opacity:1}
 :is(#site,body) .rk-hth>i::after{content:"";display:block;height:100%;width:0;background:linear-gradient(90deg,var(--r-vl),#fff)}
 :is(#site,body) .rk-hth.on>i::after{animation:rk-dot var(--dur,7s) linear forwards}
@@ -6963,6 +6963,11 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
 }
 @media (prefers-reduced-motion:reduce){.gs-steps>li::after{transition:none!important}.gs-steps .gs-ic{animation:none!important}.gs-steps .gs-ic.lit::after{animation:none!important}}
 @media (prefers-reduced-motion:reduce){.gs-sks i,.gs-ok path,.gs-bad,:is(#site,body) .sec-title{animation:none!important}.gs-ok path{stroke-dashoffset:0}.gs-arr{transition:none}}
+
+/* au chargement (rechargement compris) : les textes des bandeaux attendent la fin de l'écran de chargement pour s'animer, comme Sandblock */
+#site:not(.show) :is(.rk-slide.on,.gs-ohero) *{animation-play-state:paused!important}
+#site:not(.show) .gs-split .gs-w{opacity:0!important;transform:translateY(.32em)!important}
+#site:not(.show) .gs-split .gs-stk{opacity:0!important;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(102deg) scale(.6)!important}
 </style>
 <script id="gs-fx-js">
 /* Animations « pro » : chiffres qui défilent, flèches des boutons, coche/tremblement du formulaire */
