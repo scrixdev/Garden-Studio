@@ -2156,7 +2156,7 @@ body{background:#08080D}
 /* =====================================================================
    PASSE 13 : page Contact (colonne d'infos à gauche, un seul grand panneau à droite, FAQ en dessous)
    ===================================================================== */
-:is(#site,body) .kt-ct{max-width:1500px;--cs:340px;--cgap:34px}
+:is(#site,body) .kt-ct{max-width:none;--cs:340px;--cgap:34px}
 :is(#site,body) .kt-ct .kt-opt{opacity:.65;font-weight:500;letter-spacing:.02em;text-transform:none;font-size:11px}
 
 /* ---------- les deux onglets = deux grandes cartes ---------- */
@@ -3053,6 +3053,11 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
 .ap-todo>i::after{content:"";position:absolute;inset:2.3px;rotate:45deg;background:conic-gradient(from var(--ang),transparent 0 45%,#f3b54a 88%,#fff1d6 100%),#f3b54a38;
   clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,1.5px 1.5px,1.5px calc(100% - 1.5px),calc(100% - 1.5px) calc(100% - 1.5px),calc(100% - 1.5px) 1.5px,1.5px 1.5px);animation:rk-rot 2.4s linear infinite}
 .ap-todo:hover>i::before{scale:1.3}
+/* losange : contour en losange qui tourne, petit losange net au milieu, avec un espace entre les deux */
+.ap-todo:not(.ap-ev)>i{width:17px;height:17px;translate:0 .7px}
+.ap-todo:not(.ap-ev)>i::before{width:4px;height:4px;box-shadow:none}
+.ap-todo:not(.ap-ev)>i::after{inset:2.5px;rotate:45deg;background:conic-gradient(from var(--ang),transparent 0 45%,#f3b54a 88%,#fff1d6 100%),#f3b54a40;
+  clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,1.4px 1.4px,1.4px calc(100% - 1.4px),calc(100% - 1.4px) calc(100% - 1.4px),calc(100% - 1.4px) 1.4px,1.4px 1.4px)}
 .ap-todo>b{margin-left:auto;color:var(--mute);font-size:12px;font-weight:500;opacity:0;transition:opacity .2s}
 .ap-todo:hover>b{opacity:1}
 .ap-ft{display:flex;margin-top:16px}
