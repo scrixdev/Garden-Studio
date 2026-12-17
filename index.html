@@ -4000,7 +4000,7 @@ body{background:#08080D}
   function jobsList(){ return data.jobs||JOBS0; }
   function ownJobs(){ if(!data.jobs) data.jobs=JSON.parse(JSON.stringify(JOBS0)); }
   // images d'une carte Services : un lien ou une liste (jusqu'à 4)
-  function svcImgs(k){ var v=data.services&&data.services[k]; return (Array.isArray(v)?v:[v]).map(https).filter(Boolean).slice(0,4); }
+  function svcImgs(k){ var v=data.services&&data.services[k]; return (Array.isArray(v)?v:String(v||'').split(',')).map(function(u){ return https(u.trim()); }).filter(Boolean).slice(0,4); } // l'ancien worker collait les liens avec des virgules
   window.gsSvcImgs=svcImgs;
   function renderServices(){
     [].forEach.call(document.querySelectorAll('.gs-poles .card[data-svc]'),function(c){
