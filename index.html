@@ -1220,7 +1220,7 @@ body{background:#08080D}
 :is(#site,body) :is(.games,.rk-all,.rk-recs,.gs-poles) .card p.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;font-size:12px;line-height:1.4;color:#d6d6e4}
 :is(#site,body) :is(.games,.rk-all,.rk-recs,.gs-poles) .card:is(:hover,:focus-within) :where(p.clamp,.cd,.stats){max-height:70px;opacity:1}
 :is(#site,body) :is(.games,.rk-all,.rk-recs,.gs-poles) .card:is(:hover,:focus-within) .card-act{max-height:70px;opacity:1;pointer-events:auto}
-:is(#site,body) :is(.games,.rk-all,.rk-recs,.gs-poles) .card .card-act{order:4;padding:6px 5px 4px;margin:0 0 0 -5px;gap:6px}
+:is(#site,body) :is(.games,.rk-all,.rk-recs,.gs-poles) .card .card-act{order:4;padding:7px;margin:-1px -7px -3px;gap:6px} /* 7px autour : le contour des boutons (5px dehors) n'est plus coupé, les boutons restent à la même place */
 :is(#site,body) :is(.games,.rk-all,.rk-recs,.gs-poles) .card .card-act .brush{font-size:11px;padding:9px 13px}
 :is(#site,body) :is(.games,.rk-all,.rk-recs,.gs-poles) .card .card-act .brush.more:not(:only-child){display:none}
 :is(#site,body) :is(.games,.rk-all,.rk-recs,.gs-poles) .card .stats{font-size:11.5px;gap:2px 10px}
@@ -2096,7 +2096,10 @@ body{background:#08080D}
 :is(#site,body) .rk-evi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .6s var(--r-ease),filter .3s}
 :is(#site,body) .rk-ev:is(:hover,:focus-visible) .rk-evi img{scale:1.06}
 :is(#site,body) .rk-ev.ended .rk-evi img{filter:grayscale(.7) brightness(.6)}
-:is(#site,body) .rk-evi .rk-gl{position:absolute;inset:0;pointer-events:none}
+/* reflet au survol : passe aussi sur l'image (le reflet de la carte, lui, est derrière l'image) */
+:is(#site,body) .rk-evi .rk-gl{position:absolute;inset:0;width:auto;transform:none;filter:none;opacity:1;z-index:1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 20%,#ffffff0f 38%,#ffffff38 50%,#ffffff0f 62%,transparent 80%) -160% 0/45% 100% no-repeat}
+:is(#site,body) .rk-ev:is(:hover,:focus-visible) .rk-evi .rk-gl{animation:rk-gl 1.2s cubic-bezier(.3,0,.2,1) forwards}
 :is(#site,body) .rk-evst{position:absolute;left:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:#13131ee6}
 :is(#site,body) .rk-ev.live .rk-evst{background:#16a34a}
 :is(#site,body) .rk-ev.soon .rk-evst{background:var(--r-brand)}
@@ -3156,28 +3159,26 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
 @keyframes rk-sweep{0%{background-position:-40% 0}45%,100%{background-position:140% 0}}
 @media (prefers-reduced-motion:reduce){:is(#site,body) .rk-avis *,:is(#site,body) .rk-avis *::before,:is(#site,body) .rk-avis *::after{transition:none!important;animation:none!important}}
 
-/* pouce des likes : rond + contour fin à part, la lumière tourne (comme le point vert « en jeu ») */
-:is(#site,body) .rk-upw{position:relative;display:inline-grid;place-items:center;flex:none;width:17px;height:17px;margin-right:5px;color:var(--r-gold);vertical-align:-3.5px}
-/* le pouce n'est pas centré dans son dessin (24x24) : petit décalage pour qu'il le soit dans le rond */
-:is(#site,body) .rk-upw .rk-up{width:10.5px;height:10.5px;margin:0;vertical-align:0;translate:-.4px .35px}
-:is(#site,body) .rk-upw::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from var(--ang),transparent 0 45%,var(--r-gold) 88%,#fff1d6 100%),#ffc85738;
-  -webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1.2px));mask:radial-gradient(circle closest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1.2px));animation:rk-rot 2.4s linear infinite}
+/* pouce des likes : contour fin qui suit la forme du pouce, à distance égale, la lumière tourne (comme le point vert « en jeu ») */
+:is(#site,body) .rk-upw{position:relative;display:inline-grid;place-items:center;flex:none;width:19px;height:19px;margin-right:4px;color:var(--r-gold);vertical-align:-4.5px}
+/* le cadre du dessin (viewBox) est centré sur le pouce / l'œil : il remplit toute la case */
+:is(#site,body) .rk-upw .rk-up{width:100%;height:100%;margin:0;vertical-align:0}
+:is(#site,body) .rk-upw::after{content:"";position:absolute;inset:0;background:conic-gradient(from var(--ang),transparent 0 45%,var(--r-gold) 88%,#fff1d6 100%),#ffc85766;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-5 -7 36 36%22%3E%3Cdefs%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%22-5%22 y=%22-7%22 width=%2236%22 height=%2236%22%3E%3Crect x=%22-5%22 y=%22-7%22 width=%2236%22 height=%2236%22 fill=%22%23fff%22/%3E%3Cpath d=%22M2 21h4V9H2v12zm22-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3a1.5 1.5 0 0 0-.44-1.06L15.17 1 8.59 7.59A2 2 0 0 0 8 9v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.84-1.22l3-7A2 2 0 0 0 24 12v-2z%22 stroke=%22%23000%22 stroke-width=%224.8%22 stroke-linejoin=%22round%22/%3E%3C/mask%3E%3C/defs%3E%3Cpath d=%22M2 21h4V9H2v12zm22-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3a1.5 1.5 0 0 0-.44-1.06L15.17 1 8.59 7.59A2 2 0 0 0 8 9v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.84-1.22l3-7A2 2 0 0 0 24 12v-2z%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%229.2%22 stroke-linejoin=%22round%22 mask=%22url%28%23m%29%22/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-5 -7 36 36%22%3E%3Cdefs%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%22-5%22 y=%22-7%22 width=%2236%22 height=%2236%22%3E%3Crect x=%22-5%22 y=%22-7%22 width=%2236%22 height=%2236%22 fill=%22%23fff%22/%3E%3Cpath d=%22M2 21h4V9H2v12zm22-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3a1.5 1.5 0 0 0-.44-1.06L15.17 1 8.59 7.59A2 2 0 0 0 8 9v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.84-1.22l3-7A2 2 0 0 0 24 12v-2z%22 stroke=%22%23000%22 stroke-width=%224.8%22 stroke-linejoin=%22round%22/%3E%3C/mask%3E%3C/defs%3E%3Cpath d=%22M2 21h4V9H2v12zm22-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3a1.5 1.5 0 0 0-.44-1.06L15.17 1 8.59 7.59A2 2 0 0 0 8 9v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.84-1.22l3-7A2 2 0 0 0 24 12v-2z%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%229.2%22 stroke-linejoin=%22round%22 mask=%22url%28%23m%29%22/%3E%3C/svg%3E") center/100% 100% no-repeat;animation:rk-rot 2.4s linear infinite}
 @media (prefers-reduced-motion:reduce){:is(#site,body) .rk-upw::after{animation:none}}
 /* cartes : rond un peu plus petit (texte plus petit) ; sur téléphone le texte « de likes » est caché (taille 0), on centre donc le rond sur le chiffre */
-:is(#site,body) .rk-bm .rk-upw{width:15px;height:15px;margin-right:5px;vertical-align:-.5px}
-:is(#site,body) .rk-bm .rk-upw .rk-up{width:9px;height:9px}
+:is(#site,body) .rk-bm .rk-upw{width:17px;height:17px;margin-right:4px;vertical-align:-1.5px}
 /* points verts : petit décalage mesuré pour être pile au milieu du chiffre */
 :is(#site,body) .rk-meta i.rk-live{translate:0 .1px}
 :is(#site,body) .rk-bm i.rk-live{translate:0 .4px}
 :is(#site,body) .rk-hm i.rk-live{translate:0 -.6px}
-:is(#site,body) .rk-hm .rk-upw{vertical-align:-.2px}
+:is(#site,body) .rk-hm .rk-upw{vertical-align:-1.2px}
 /* survol des cartes : même taille que le point vert « en jeu » à côté */
-:is(#site,body) .stats .rk-upw{width:15px;height:15px;vertical-align:-.5px}
-:is(#site,body) .stats .rk-upw .rk-up{width:9px;height:9px}
-/* œil des visites : même rond que le pouce, en bleu */
+:is(#site,body) .stats .rk-upw{width:17px;height:17px;vertical-align:-1.5px}
+/* œil des visites : même contour que le pouce, en forme d'œil, en bleu */
 :is(#site,body) .rk-vw{color:#5ab8ff}
 :is(#site,body) .rk-vw .rk-up{translate:0 0;color:inherit}
-:is(#site,body) .rk-vw::after{background:conic-gradient(from var(--ang),transparent 0 45%,#5ab8ff 88%,#e0f2ff 100%),#5ab8ff38}
+:is(#site,body) .rk-vw::after{background:conic-gradient(from var(--ang),transparent 0 45%,#5ab8ff 88%,#e0f2ff 100%),#5ab8ff66;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-6 -6 36 36%22%3E%3Cdefs%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%22-6%22 y=%22-6%22 width=%2236%22 height=%2236%22%3E%3Crect x=%22-6%22 y=%22-6%22 width=%2236%22 height=%2236%22 fill=%22%23fff%22/%3E%3Cpath d=%22M12 4.5C6.5 4.5 2.3 8.3 1 12c1.3 3.7 5.5 7.5 11 7.5s9.7-3.8 11-7.5c-1.3-3.7-5.5-7.5-11-7.5z%22 stroke=%22%23000%22 stroke-width=%224.8%22 stroke-linejoin=%22round%22/%3E%3C/mask%3E%3C/defs%3E%3Cpath d=%22M12 4.5C6.5 4.5 2.3 8.3 1 12c1.3 3.7 5.5 7.5 11 7.5s9.7-3.8 11-7.5c-1.3-3.7-5.5-7.5-11-7.5z%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%229.2%22 stroke-linejoin=%22round%22 mask=%22url%28%23m%29%22/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-6 -6 36 36%22%3E%3Cdefs%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%22-6%22 y=%22-6%22 width=%2236%22 height=%2236%22%3E%3Crect x=%22-6%22 y=%22-6%22 width=%2236%22 height=%2236%22 fill=%22%23fff%22/%3E%3Cpath d=%22M12 4.5C6.5 4.5 2.3 8.3 1 12c1.3 3.7 5.5 7.5 11 7.5s9.7-3.8 11-7.5c-1.3-3.7-5.5-7.5-11-7.5z%22 stroke=%22%23000%22 stroke-width=%224.8%22 stroke-linejoin=%22round%22/%3E%3C/mask%3E%3C/defs%3E%3Cpath d=%22M12 4.5C6.5 4.5 2.3 8.3 1 12c1.3 3.7 5.5 7.5 11 7.5s9.7-3.8 11-7.5c-1.3-3.7-5.5-7.5-11-7.5z%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%229.2%22 stroke-linejoin=%22round%22 mask=%22url%28%23m%29%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
 :is(#site,body) .card .stats .live::before{vertical-align:-3.4px}
 /* cartes de jeux : au survol, seulement la description (chiffres sur la page du jeu) */
 :is(#site,body) :is(.games,.rk-all,.rk-recs,.gs-poles) .card .stats{display:none}
@@ -4082,8 +4083,8 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
     var sb=el('div','stats'), nf=new Intl.NumberFormat((document.documentElement.lang==='en'?'en-GB':'fr-FR'),{notation:'compact',maximumFractionDigits:1});
     function stat(cls,val,label){ var s=el('span',cls); s.appendChild(el('b',null,val)); s.appendChild(document.createTextNode(' '+label)); sb.appendChild(s); }
     if(isFinite(st.playing)) stat(st.playing>0?'live':'',nf.format(st.playing),'en jeu');
-    if(isFinite(st.likes)){ stat('',st.likes+' %','de likes'); sb.lastChild.insertAdjacentHTML('afterbegin','<span class="rk-upw"><svg class="rk-up" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21h4V9H2v12zm22-11a2 2 0 0 0-2-2h-6.300l1-4.600v-.300a1.500 1.500 0 0 0-.440-1.060L15.170 1 8.590 7.590A2 2 0 0 0 8 9v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.840-1.220l3-7A2 2 0 0 0 24 12v-2z"/></svg></span>'); }
-    if(isFinite(st.visits)){ stat('',nf.format(st.visits),'visites'); sb.lastChild.insertAdjacentHTML('afterbegin','<span class="rk-upw rk-vw"><svg class="rk-up" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4.5C6.5 4.5 2.3 8.3 1 12c1.3 3.7 5.5 7.5 11 7.5s9.7-3.8 11-7.5c-1.3-3.7-5.5-7.5-11-7.5zm0 12a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2.3a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/></svg></span>'); }
+    if(isFinite(st.likes)){ stat('',st.likes+' %','de likes'); sb.lastChild.insertAdjacentHTML('afterbegin','<span class="rk-upw"><svg class="rk-up" viewBox="-5 -7 36 36" fill="currentColor" aria-hidden="true"><path d="M2 21h4V9H2v12zm22-11a2 2 0 0 0-2-2h-6.300l1-4.600v-.300a1.500 1.500 0 0 0-.440-1.060L15.170 1 8.590 7.590A2 2 0 0 0 8 9v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.840-1.220l3-7A2 2 0 0 0 24 12v-2z"/></svg></span>'); }
+    if(isFinite(st.visits)){ stat('',nf.format(st.visits),'visites'); sb.lastChild.insertAdjacentHTML('afterbegin','<span class="rk-upw rk-vw"><svg class="rk-up" viewBox="-6 -6 36 36" fill="currentColor" aria-hidden="true"><path d="M12 4.5C6.5 4.5 2.3 8.3 1 12c1.3 3.7 5.5 7.5 11 7.5s9.7-3.8 11-7.5c-1.3-3.7-5.5-7.5-11-7.5zm0 12a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2.3a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/></svg></span>'); }
     return sb.childNodes.length?sb:null;
   }
   var cdEls=[];
@@ -5968,7 +5969,7 @@ apply();
     function sep(){ if(!first) m.appendChild(el('i')); first=false; }
     if(g.soon){ sep(); var c=el('span',null,g.cd?txt(g.cd):(g.tag||'Bientôt')); if(g.cd){ c._src=g.cd; m._cd=c; } m.appendChild(c); }
     else g.stats.slice(0,max).forEach(function(s){
-      sep(); var w=el('span'); if(s.live) w.appendChild(el('i','rk-live')); else if(/visit/i.test(s.l)) w.insertAdjacentHTML('afterbegin','<span class="rk-upw rk-vw"><svg class="rk-up" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4.5C6.5 4.5 2.3 8.3 1 12c1.3 3.7 5.5 7.5 11 7.5s9.7-3.8 11-7.5c-1.3-3.7-5.5-7.5-11-7.5zm0 12a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2.3a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/></svg></span>'); else if(/like/i.test(s.l)) w.insertAdjacentHTML('afterbegin','<span class="rk-upw"><svg class="rk-up" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21h4V9H2v12zm22-11a2 2 0 0 0-2-2h-6.300l1-4.600v-.300a1.500 1.500 0 0 0-.440-1.060L15.170 1 8.590 7.590A2 2 0 0 0 8 9v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.840-1.220l3-7A2 2 0 0 0 24 12v-2z"/></svg></span>');
+      sep(); var w=el('span'); if(s.live) w.appendChild(el('i','rk-live')); else if(/visit/i.test(s.l)) w.insertAdjacentHTML('afterbegin','<span class="rk-upw rk-vw"><svg class="rk-up" viewBox="-6 -6 36 36" fill="currentColor" aria-hidden="true"><path d="M12 4.5C6.5 4.5 2.3 8.3 1 12c1.3 3.7 5.5 7.5 11 7.5s9.7-3.8 11-7.5c-1.3-3.7-5.5-7.5-11-7.5zm0 12a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2.3a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/></svg></span>'); else if(/like/i.test(s.l)) w.insertAdjacentHTML('afterbegin','<span class="rk-upw"><svg class="rk-up" viewBox="-5 -7 36 36" fill="currentColor" aria-hidden="true"><path d="M2 21h4V9H2v12zm22-11a2 2 0 0 0-2-2h-6.300l1-4.600v-.300a1.500 1.500 0 0 0-.440-1.060L15.170 1 8.590 7.590A2 2 0 0 0 8 9v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.840-1.220l3-7A2 2 0 0 0 24 12v-2z"/></svg></span>');
       w.appendChild(el('b',null,s.v)); w.appendChild(document.createTextNode(' '+s.l)); m.appendChild(w);
     });
     if(g.genre&&!(noGenre&&!first)){ sep(); m.appendChild(el('span',null,g.genre)); }
@@ -6193,7 +6194,7 @@ apply();
   })();
 
   /* ===== TENDANCES DU MOMENT (joueurs en jeu) et LES MIEUX NOTÉS (% de likes) : même design ===== */
-  var T=null, B=null, SVG_UP='<span class="rk-upw"><svg class="rk-up" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21h4V9H2v12zm22-11a2 2 0 0 0-2-2h-6.300l1-4.600v-.300a1.500 1.500 0 0 0-.440-1.060L15.170 1 8.590 7.590A2 2 0 0 0 8 9v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.840-1.220l3-7A2 2 0 0 0 24 12v-2z"/></svg></span>';
+  var T=null, B=null, SVG_UP='<span class="rk-upw"><svg class="rk-up" viewBox="-5 -7 36 36" fill="currentColor" aria-hidden="true"><path d="M2 21h4V9H2v12zm22-11a2 2 0 0 0-2-2h-6.300l1-4.600v-.300a1.500 1.500 0 0 0-.440-1.060L15.170 1 8.590 7.590A2 2 0 0 0 8 9v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.840-1.220l3-7A2 2 0 0 0 24 12v-2z"/></svg></span>';
   // affiche qui montre la note à la place des joueurs en jeu
   function liked(g){ return Object.assign({},g,{stats:g.stats.filter(function(s){ return /like/i.test(s.l); })}); }
   function thumbUp(p){ var w=p.querySelector('.rk-bm span'); if(w&&!w.querySelector('.rk-upw')) w.insertAdjacentHTML('afterbegin',SVG_UP); return p; }
@@ -6403,8 +6404,8 @@ apply();
     var mt=el('div','rk-meta'), first=true;
     function add(n){ if(!first) mt.appendChild(el('i')); first=false; mt.appendChild(n); }
     if(playing){ var pl=el('span'); pl.appendChild(el('i','rk-live')); pl.appendChild(el('b',null,playing.v)); pl.appendChild(document.createTextNode(' '+playing.l)); add(pl); }
-    if(likes){ var lk=el('span','rk-lk'); lk.insertAdjacentHTML('afterbegin','<span class="rk-upw"><svg class="rk-up" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21h4V9H2v12zm22-11a2 2 0 0 0-2-2h-6.300l1-4.600v-.300a1.500 1.500 0 0 0-.440-1.060L15.170 1 8.590 7.590A2 2 0 0 0 8 9v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.840-1.220l3-7A2 2 0 0 0 24 12v-2z"/></svg></span>'); lk.appendChild(el('b',null,likes)); lk.appendChild(document.createTextNode(' de likes')); add(lk); }
-    if(visits){ var vi=el('span'); vi.insertAdjacentHTML('afterbegin','<span class="rk-upw rk-vw"><svg class="rk-up" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4.5C6.5 4.5 2.3 8.3 1 12c1.3 3.7 5.5 7.5 11 7.5s9.7-3.8 11-7.5c-1.3-3.7-5.5-7.5-11-7.5zm0 12a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2.3a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/></svg></span>'); vi.appendChild(el('b',null,visits.v)); vi.appendChild(document.createTextNode(' '+visits.l)); add(vi); }
+    if(likes){ var lk=el('span','rk-lk'); lk.insertAdjacentHTML('afterbegin','<span class="rk-upw"><svg class="rk-up" viewBox="-5 -7 36 36" fill="currentColor" aria-hidden="true"><path d="M2 21h4V9H2v12zm22-11a2 2 0 0 0-2-2h-6.300l1-4.600v-.300a1.500 1.500 0 0 0-.440-1.060L15.170 1 8.590 7.590A2 2 0 0 0 8 9v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.840-1.220l3-7A2 2 0 0 0 24 12v-2z"/></svg></span>'); lk.appendChild(el('b',null,likes)); lk.appendChild(document.createTextNode(' de likes')); add(lk); }
+    if(visits){ var vi=el('span'); vi.insertAdjacentHTML('afterbegin','<span class="rk-upw rk-vw"><svg class="rk-up" viewBox="-6 -6 36 36" fill="currentColor" aria-hidden="true"><path d="M12 4.5C6.5 4.5 2.3 8.3 1 12c1.3 3.7 5.5 7.5 11 7.5s9.7-3.8 11-7.5c-1.3-3.7-5.5-7.5-11-7.5zm0 12a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2.3a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/></svg></span>'); vi.appendChild(el('b',null,visits.v)); vi.appendChild(document.createTextNode(' '+visits.l)); add(vi); }
     if(dev){ var dv=el('span',null,'Par '); dv.appendChild(el('b',null,dev)); var vbg=src.querySelector('.gby .gvb'); if(vbg) dv.appendChild(vbg.cloneNode(true)); add(dv); }
     if(!first) hd.appendChild(mt);
     var acts=el('div','rk-acts');
@@ -7177,16 +7178,17 @@ apply();
     var grid=el('div','rk-evg');
     list.forEach(function(e){
       var st=state(e), a=el('a','rk-ev '+st);
+      var L=function(k){ var t=e[k+(EN()?'_en':'_fr')]; return typeof t==='string'&&t.trim()?t:e[k]; }; // traduction du worker si elle existe
       a.href=/^https:\/\/www\.roblox\.com\/events\/\d+$/.test(e.link||'')?e.link:('https://www.roblox.com/events/'+encodeURIComponent(e.id));
-      a.target='_blank'; a.rel='noopener'; a.setAttribute('aria-label',e.title+' : '+T('voir sur Roblox','see on Roblox'));
+      a.target='_blank'; a.rel='noopener'; a.setAttribute('aria-label',L('title')+' : '+T('voir sur Roblox','see on Roblox'));
       var im=el('span','rk-evi'), src=/^https:\/\//i.test(e.img||'')?e.img:fallbackImg;
       if(src){ var i=el('img'); i.src=src; i.alt=''; i.loading='lazy'; i.decoding='async'; im.appendChild(i); }
       im.appendChild(el('i','rk-gl'));
       var s=el('span','rk-tag rk-evst'); if(st==='live') s.appendChild(el('i')); s.appendChild(document.createTextNode(LABEL[st][EN()?1:0])); im.appendChild(s);
       a.appendChild(im);
       var b=el('span','rk-evb');
-      b.appendChild(el('b','rk-evt',e.title));
-      var sub=e.sub&&e.sub!==e.title?e.sub:(e.desc||''); if(sub) b.appendChild(el('span','rk-evs',sub));
+      b.appendChild(el('b','rk-evt',L('title')));
+      var sub=e.sub&&e.sub!==e.title?L('sub'):(e.desc||''); if(sub) b.appendChild(el('span','rk-evs',sub));
       b.appendChild(el('span','rk-evd',range(e)));
       var w=el('span','rk-evw',when(e)); w._e=e; b.appendChild(w);
       a.appendChild(b); grid.appendChild(a);
