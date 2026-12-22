@@ -1652,8 +1652,7 @@ body{background:#08080D}
 :is(#site,body) .rk-fh2{margin:0 0 16px;font:italic 800 28px/1 var(--r-disp);text-transform:uppercase;letter-spacing:.03em;color:#fff}
 :is(#site,body) .rk-vid{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
 :is(#site,body) .rk-vid>*{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover}
-:is(#site,body) .rk-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px} /* 3 par ligne : 6 images = 2 lignes pleines, plus d'image seule en bas */
-@media (min-width:701px){:is(#site,body) .rk-shots:has(>.rk-shot:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}  /* 4 miniatures : une seule rangée, pas 2 géantes */ /* 4 images : 2 x 2 */
+:is(#site,body) .rk-shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px} /* toujours 4 par ligne : même taille que The Shadow: Army pour tous les jeux */
 @media (max-width:700px){:is(#site,body) .rk-shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 :is(#site,body) .rk-shot{--cut:12px;--d:6px;--t:1.5px;--co:calc(var(--cut) + .586*var(--d));--ci:calc(var(--co) + .414*var(--t));position:relative;display:block;padding:var(--d);margin:calc(var(--d)*-1);outline:0;transition:transform .3s var(--r-ease)}
 :is(#site,body) .rk-shot::before{content:"";position:absolute;inset:calc(var(--d)*.75);opacity:0;pointer-events:none;
