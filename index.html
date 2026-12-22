@@ -1651,7 +1651,9 @@ body{background:#08080D}
 :is(#site,body) .rk-fh2{margin:0 0 16px;font:italic 800 28px/1 var(--r-disp);text-transform:uppercase;letter-spacing:.03em;color:#fff}
 :is(#site,body) .rk-vid{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
 :is(#site,body) .rk-vid>*{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover}
-:is(#site,body) .rk-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+:is(#site,body) .rk-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px} /* 3 par ligne : 6 images = 2 lignes pleines, plus d'image seule en bas */
+:is(#site,body) .rk-shots:has(>.rk-shot:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))} /* 4 images : 2 x 2 */
+@media (max-width:700px){:is(#site,body) .rk-shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 :is(#site,body) .rk-shot{--cut:12px;--d:6px;--t:1.5px;--co:calc(var(--cut) + .586*var(--d));--ci:calc(var(--co) + .414*var(--t));position:relative;display:block;padding:var(--d);margin:calc(var(--d)*-1);outline:0;transition:transform .3s var(--r-ease)}
 :is(#site,body) .rk-shot::before{content:"";position:absolute;inset:calc(var(--d)*.75);opacity:0;pointer-events:none;
   background:conic-gradient(from var(--ang),transparent 0 50%,var(--r-vl) 85%,#fff 100%),#9292a533;clip-path:polygon(evenodd,var(--co) 0,100% 0,100% calc(100% - var(--co)),calc(100% - var(--co)) 100%,0 100%,0 var(--co),var(--co) 0,var(--ci) var(--t),calc(100% - var(--t)) var(--t),calc(100% - var(--t)) calc(100% - var(--ci)),calc(100% - var(--ci)) calc(100% - var(--t)),var(--t) calc(100% - var(--t)),var(--t) var(--ci),var(--ci) var(--t));transition:opacity .3s,inset .4s var(--r-ease)}
@@ -3230,7 +3232,11 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
   transition:max-width .45s cubic-bezier(.22,1,.36,1),margin .45s cubic-bezier(.22,1,.36,1),opacity .2s}
 #equipe .tm-lk a:is(:hover,:focus-visible) .tm-tx{max-width:80px;margin-left:7px;opacity:1;transition:max-width .45s cubic-bezier(.22,1,.36,1),margin .45s cubic-bezier(.22,1,.36,1),opacity .3s .08s}
 @media (prefers-reduced-motion:reduce){#equipe .tm-tx{transition:none!important}#equipe .tm-lk a::after{animation:none!important}}
-#equipe .tm .ctl{z-index:4}
+/* mode admin : Modifier / Supprimer prennent la place des liens (plus rien ne se chevauche) ; sur les petites cartes ils passent en bas */
+#equipe .tm:has(.adm-ctl) .tm-lk{display:none}
+#equipe .tm .adm-ctl{z-index:6;top:16px;right:16px;gap:12px}
+#equipe .tm-m:has(.adm-ctl){padding-right:14px!important;padding-bottom:60px}
+#equipe .tm-m .adm-ctl{top:auto;bottom:14px;right:16px}
 /* fondateurs : même animation que avant, le perso grandit depuis ses pieds et sa tête sort de la carte */
 #equipe .tm-f{aspect-ratio:4/5}
 #equipe .tm-f .tm-face{background:radial-gradient(70% 55% at 50% 62%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%),linear-gradient(180deg,#14141e,#0d0d14)}
@@ -6585,7 +6591,7 @@ apply();
     cols.appendChild(aside); F.appendChild(cols);
 
     /* vous aimerez aussi : les autres jeux */
-    var others=read().filter(function(x){ return x.name!==name; }).slice(0,8);
+    var others=read().filter(function(x){ return x.name!==name; }).slice(0,16); // assez de jeux pour que la rangée défile et que les flèches servent
     if(others.length){
       var rs=el('section','rk-fsec rk-recs'), rh=headRow([el('h2','rk-fh2','Vous aimerez aussi')],'#tous-les-jeux'); rs.appendChild(rh);
       var rr=el('div','rk-rail rk-rail2'); others.forEach(function(x){ rr.appendChild(homeCard(x)||poster(x,'',x.tag,true)); }); rs.appendChild(rr); F.appendChild(rs); railize(rr,rh._s);
