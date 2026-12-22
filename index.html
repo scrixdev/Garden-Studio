@@ -4377,7 +4377,7 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
   document.addEventListener('click',function(e){ if(!e.target.closest||!e.target.closest('.m-wrap.open')) closeAllPf(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeAllPf(); });
   // ÉQUIPE : cartes du design « unslop » (fondateurs en grand, le reste compact). Le clic ouvre la fiche (SKIN RYŪKA plus bas).
-  var TM_ROLE={'owner':'Fondateur','founder':'Fondateur','co-owner':'Cofondateur','co-founder':'Cofondateur','scripter':'Scripteur','animator':'Animateur','developer':'Développeur'};
+  var TM_ROLE={'owner':'Owner','founder':'Founder','co-owner':'Co-owner','co-founder':'Co-founder','scripter':'Scripter','animator':'Animator','developer':'Developer','builder':'Builder'};  // rôles en anglais, comme sur Roblox
   var TM_IC={rb:'<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M6.2 2 22 6.2 17.8 22 2 17.8 6.2 2Zm4.3 7.3-1.2 4.2 4.2 1.2 1.2-4.2-4.2-1.2Z"/></svg>',
     pf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>'};
   // on mesure l'avatar sans le vide transparent autour (même calcul que la fiche)
