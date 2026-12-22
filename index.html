@@ -2089,7 +2089,6 @@ body{background:#08080D}
 :is(#site,body) .rk-ev::after{content:"";position:absolute;inset:calc(var(--d)*-.25);z-index:-1;opacity:0;pointer-events:none;
   background:conic-gradient(from var(--ang),transparent 0 50%,var(--r-vl) 85%,#fff 100%),#9292a533;clip-path:polygon(evenodd,var(--co) 0,100% 0,100% calc(100% - var(--co)),calc(100% - var(--co)) 100%,0 100%,0 var(--co),var(--co) 0,var(--ci) var(--t),calc(100% - var(--t)) var(--t),calc(100% - var(--t)) calc(100% - var(--ci)),calc(100% - var(--ci)) calc(100% - var(--t)),var(--t) calc(100% - var(--t)),var(--t) var(--ci),var(--ci) var(--t));transition:opacity .3s,inset .4s var(--r-ease)}
 :is(#site,body) .rk-ev:is(:hover,:focus-visible){--face:#ffffff12;--glo:1;outline:0}
-:is(#site,body) .rk-ev:is(:hover,:focus-visible)::before{animation:rk-gl 1.2s cubic-bezier(.3,0,.2,1) forwards}
 :is(#site,body) .rk-ev:is(:hover,:focus-visible)::after{opacity:1;inset:calc(var(--d)*-1);animation:rk-rot 2s linear infinite}
 :is(#site,body) .rk-evi{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#101019;
   clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
@@ -3170,7 +3169,20 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
 :is(#site,body) .rk-meta i.rk-live{translate:0 .1px}
 :is(#site,body) .rk-bm i.rk-live{translate:0 .4px}
 :is(#site,body) .rk-hm i.rk-live{translate:0 -.6px}
-:is(#site,body) .rk-hm .rk-upw{vertical-align:-1.2px}
+:is(#site,body) .rk-hm .rk-upw{vertical-align:0}
+/* pouce et œil du hero : le rond et le chiffre sur la même ligne (avant, l’icône était ~3 px trop haute) */
+:is(#site,body) .rk-hm span:has(>.rk-upw){display:inline-flex;align-items:center;gap:4px;vertical-align:middle} /* le gap remplace l’espace que le flex supprime */
+:is(#site,body) .rk-hm span:has(>.rk-upw)>.rk-upw{margin-right:0}
+/* bas de page : un lien ne se coupe jamais en deux ; sur téléphone, le © sur sa ligne puis les liens rangés proprement, sans points en bout de ligne */
+:is(#site,body) .foot-bottom .flink{white-space:nowrap}
+@media (max-width:700px){
+  :is(#site,body) .foot-bottom>span:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;line-height:1.4}
+  :is(#site,body) .foot-bottom>span:first-child>.sep{display:none}
+  /* Discord / Communauté : plus petits sur téléphone, un peu d'air au-dessus, contours qui ne se touchent pas */
+  :is(#site,body) .foot-bottom .social{gap:14px;margin-top:8px}
+  :is(#site,body) .foot-bottom .social .brush{font-size:10px;padding:7px 11px;--cut:7px}
+  :is(#site,body) .foot-bottom>span:first-child>.sep:first-of-type{display:block;flex-basis:100%;height:0;margin:-8px 0 0;overflow:hidden} /* passe à la ligne après le © */
+}
 /* survol des cartes : même taille que le point vert « en jeu » à côté */
 :is(#site,body) .stats .rk-upw{width:17px;height:17px;vertical-align:-1.5px}
 /* œil des visites : même contour que le pouce, en forme d'œil, en bleu */
@@ -3185,6 +3197,85 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
 /* « .rk-meta span » (page du jeu) transforme le rond en flex avec un espace : on force le centrage du pouce partout */
 :is(#site,body) span.rk-upw{display:inline-flex;align-items:center;justify-content:center;gap:0;padding:0}
 @media (max-width:520px){:is(#site,body) .rk-best .rk-bm span:has(.rk-up){display:inline-flex;align-items:center}}
+/* ÉQUIPE (design passé au skill unslop de Damir Sokolovsky, CC BY 4.0) : fondateurs en grand, le reste en grille compacte qui remplit la largeur */
+#equipe .tgrp .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;overflow:visible;padding:6px 0 0;margin:12px 0 0!important}
+#equipe .tgrp[data-g=founder] .team-grid{gap:20px;padding-top:56px} /* place pour les têtes qui sortent au survol */
+#equipe .tgrp .team-nav{display:none}
+#equipe .tm{--cut:14px;--d:5px;--t:1.5px;--co:calc(var(--cut) + .586*var(--d));--ci:calc(var(--co) + .414*var(--t));position:relative;isolation:isolate;color:#ededf2;cursor:pointer;outline:0}
+#equipe .tm-face{position:absolute;inset:0;z-index:-1;background:#101018;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+#equipe .tm::after{content:"";position:absolute;inset:calc(var(--d)*-1);z-index:-2;opacity:0;pointer-events:none;transition:opacity .18s;
+  background:conic-gradient(from var(--ang),transparent 0 50%,#9292A5 85%,#fff 100%),#9292a533;
+  clip-path:polygon(evenodd,var(--co) 0,100% 0,100% calc(100% - var(--co)),calc(100% - var(--co)) 100%,0 100%,0 var(--co),var(--co) 0,var(--ci) var(--t),calc(100% - var(--t)) var(--t),calc(100% - var(--t)) calc(100% - var(--ci)),calc(100% - var(--ci)) calc(100% - var(--t)),var(--t) calc(100% - var(--t)),var(--t) var(--ci),var(--ci) var(--t))}
+#equipe .tm:is(:hover,:focus-within)::after{opacity:1;animation:rk-rot 2.4s linear infinite}
+#equipe .tm h3{margin:0;font-style:normal;letter-spacing:0}
+#equipe .tm-role{display:flex;align-items:center;gap:8px;margin:0;color:#a3a3b4;font:500 13px/1.3 var(--text);text-transform:none;letter-spacing:0}
+#equipe .tm-role i{position:relative;display:grid;place-items:center;width:13px;height:13px;flex:none}
+#equipe .tm-role i::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--c)}
+#equipe .tm-role i::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from var(--ang),transparent 0 45%,var(--c) 88%,#fff 100%),color-mix(in srgb,var(--c) 30%,transparent);
+  -webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1.2px));mask:radial-gradient(circle closest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1.2px));animation:rk-rot 2.4s linear infinite}
+#equipe .tm-lk{position:absolute;top:16px;right:16px;z-index:3;display:flex;gap:14px} /* 14 px : les contours des deux boutons ne se touchent pas */
+/* liens Roblox / Portfolio : les mêmes petits boutons que le reste du site (coins coupés, contour animé au survol) */
+/* liens Roblox / Portfolio : un carré net à coins coupés ; au survol il s'allonge en douceur avec le texte, et le contour animé du site apparaît autour avec un petit espace */
+#equipe .tm-lk a{--cut:8px;--d:4px;--t:1.5px;--co:calc(var(--cut) + .586*var(--d));--ci:calc(var(--co) + .414*var(--t));position:relative;isolation:isolate;
+  display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 9.5px;color:#fff;text-decoration:none;outline:0}
+#equipe .tm-lk a::before{content:"";position:absolute;inset:0;z-index:-1;background:#20202c;transition:background-color .3s var(--r-ease);
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+#equipe .tm-lk a::after{content:"";position:absolute;inset:calc(var(--d)*-1);z-index:-2;pointer-events:none;background:#ffffff24; /* contour fixe au repos, la lumière tourne au survol */
+  clip-path:polygon(evenodd,var(--co) 0,100% 0,100% calc(100% - var(--co)),calc(100% - var(--co)) 100%,0 100%,0 var(--co),var(--co) 0,var(--ci) var(--t),calc(100% - var(--t)) var(--t),calc(100% - var(--t)) calc(100% - var(--ci)),calc(100% - var(--ci)) calc(100% - var(--t)),var(--t) calc(100% - var(--t)),var(--t) var(--ci),var(--ci) var(--t))}
+#equipe .tm-lk a:is(:hover,:focus-visible)::before{background:#2c2c3e}
+#equipe .tm-lk a.tm-rb:is(:hover,:focus-visible)::before{background:#c4231b}
+#equipe .tm-lk a:is(:hover,:focus-visible)::after{background:conic-gradient(from var(--ang),transparent 0 50%,#9292A5 85%,#fff 100%),#9292a533;animation:rk-rot 2s linear infinite}
+#equipe .tm-lk svg{flex:none;width:15px;height:15px;display:block}
+#equipe .tm-tx{display:block;max-width:0;overflow:hidden;opacity:0;white-space:nowrap;font:700 12px/1 var(--text);letter-spacing:.02em;
+  transition:max-width .45s cubic-bezier(.22,1,.36,1),margin .45s cubic-bezier(.22,1,.36,1),opacity .2s}
+#equipe .tm-lk a:is(:hover,:focus-visible) .tm-tx{max-width:80px;margin-left:7px;opacity:1;transition:max-width .45s cubic-bezier(.22,1,.36,1),margin .45s cubic-bezier(.22,1,.36,1),opacity .3s .08s}
+@media (prefers-reduced-motion:reduce){#equipe .tm-tx{transition:none!important}#equipe .tm-lk a::after{animation:none!important}}
+#equipe .tm .ctl{z-index:4}
+/* fondateurs : même animation que avant, le perso grandit depuis ses pieds et sa tête sort de la carte */
+#equipe .tm-f{aspect-ratio:4/5}
+#equipe .tm-f .tm-face{background:radial-gradient(70% 55% at 50% 62%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%),linear-gradient(180deg,#14141e,#0d0d14)}
+#equipe .tm-st{position:absolute;inset:-60px 0 0;pointer-events:none;overflow:clip;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
+#equipe .tm-in{position:absolute;inset:60px 0 0}
+#equipe .tm-f .tm-in img{position:absolute;left:50%;bottom:9%;height:84%;width:auto;max-width:none;translate:-50% 0;transform-origin:50% 100%;transition:scale .5s var(--r-ease);filter:drop-shadow(0 10px 14px #000a)}
+#equipe .tm-f .tm-in img.tm-cover{inset:0;width:100%;height:100%;translate:none;object-fit:cover;filter:none}
+#equipe .tm-f:is(:hover,:focus-within) .tm-in img{scale:1.16}
+#equipe .tm-f .tm-in img.tm-cover{scale:1}
+#equipe .tm-meta{position:absolute;left:24px;right:24px;bottom:20px;z-index:2}
+#equipe .tm-f h3{font:700 34px/1.05 var(--r-disp);text-transform:uppercase;margin-top:6px;overflow-wrap:anywhere;color:#fff}
+/* développeurs et admins : cartes compactes */
+#equipe .tm-m{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:12px;padding:14px 56px 14px 14px;min-height:92px}
+#equipe .tm-m:has(.tm-lk a+a){padding-right:104px}
+#equipe .tm-m .tm-face{background:#ffffff17}
+#equipe .tm-m .tm-face::before{content:"";position:absolute;inset:1px;background:#101018;
+  clip-path:polygon(calc(var(--cut) - .4px) 0,100% 0,100% calc(100% - var(--cut) + .4px),calc(100% - var(--cut) + .4px) 100%,0 100%,0 calc(var(--cut) - .4px))}
+#equipe .tm-m:is(:hover,:focus-within) .tm-face::before{background:#171722}
+#equipe .tm-avw{position:relative;width:64px;height:64px;--c2:10px;--g:3px;--w:1.5px;--o:calc(var(--c2) + .586*var(--g));--i:calc(var(--o) + .414*var(--w))}
+#equipe .tm-avw::after{content:"";position:absolute;inset:calc(var(--g)*-1);pointer-events:none;background:#ffffff1f;
+  clip-path:polygon(evenodd,var(--o) 0,100% 0,100% calc(100% - var(--o)),calc(100% - var(--o)) 100%,0 100%,0 var(--o),var(--o) 0,var(--i) var(--w),calc(100% - var(--w)) var(--w),calc(100% - var(--w)) calc(100% - var(--i)),calc(100% - var(--i)) calc(100% - var(--w)),var(--w) calc(100% - var(--w)),var(--w) var(--i),var(--i) var(--w))}
+#equipe .tm-m:is(:hover,:focus-within) .tm-avw::after{background:conic-gradient(from var(--ang),transparent 0 50%,#9292A5 85%,#fff 100%),#9292a533;animation:rk-rot 2.4s linear infinite}
+#equipe .tm-av{display:block;position:relative;width:64px;height:64px;overflow:hidden;background:radial-gradient(90% 80% at 50% 20%,#2a2a38,#14141c 75%);
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+#equipe .tm-av img{position:relative;display:block;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;transition:scale .4s var(--r-ease);filter:drop-shadow(0 4px 6px #0008)}
+#equipe .tm-av::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#ffffff12,transparent 40%,transparent 70%,#0000004d);box-shadow:inset 0 1px 0 #ffffff14}
+#equipe .tm-m:is(:hover,:focus-within) .tm-av img{scale:1.07}
+#equipe .tm-gl{position:absolute;top:-30%;bottom:-30%;left:-60px;width:44px;opacity:0;pointer-events:none;transform:skewX(-18deg);filter:blur(1px);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.06) 28%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.06) 72%,transparent)}
+#equipe .tm-m:is(:hover,:focus-within) .tm-gl{opacity:1;animation:tm-gs .9s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes tm-gs{from{left:-60px}to{left:calc(100% + 16px)}}
+#equipe .tm-who{min-width:0;display:grid;gap:4px}
+#equipe .tm-m h3{font:600 15px/1.2 var(--text);color:#ededf2;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#equipe .tm-m .tm-role{font-size:12.5px}
+#equipe .tm-bio{margin:0;color:#80808f;font-size:13px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#equipe .tm-m .tm-lk{top:0;bottom:0;right:16px;align-items:center;gap:14px}
+@media (prefers-reduced-motion:reduce){#equipe .tm::after,#equipe .tm-role i::after,#equipe .tm-avw::after,#equipe .tm-gl{animation:none!important}#equipe .tm-f .tm-in img{scale:1!important}}
+@media (max-width:820px){
+  #equipe .tgrp[data-g=founder] .team-grid{grid-template-columns:1fr;gap:40px;padding-top:32px}
+  #equipe .tm-f{aspect-ratio:auto;height:200px}
+  #equipe .tm-f .tm-in{left:54%}
+  #equipe .tm-meta{left:20px;right:36%;bottom:18px}
+  #equipe .tm-f h3{font-size:clamp(22px,7vw,28px);white-space:nowrap;overflow-wrap:normal}
+  #equipe .tm-f .tm-lk{top:14px;right:auto;left:20px}
+}
 </style>
 </head>
 <body>
@@ -4189,22 +4280,46 @@ a:is(:hover,:focus-visible)>.gs-arr{translate:3px 0}
   function closeAllPf(){ document.querySelectorAll('.m-wrap.open').forEach(function(w){ w.classList.remove('open'); var b=w.querySelector('.tag-pf'); if(b) b.setAttribute('aria-expanded','false'); }); }
   document.addEventListener('click',function(e){ if(!e.target.closest||!e.target.closest('.m-wrap.open')) closeAllPf(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeAllPf(); });
+  // ÉQUIPE : cartes du design « unslop » (fondateurs en grand, le reste compact). Le clic ouvre la fiche (SKIN RYŪKA plus bas).
+  var TM_ROLE={'owner':'Fondateur','founder':'Fondateur','co-owner':'Cofondateur','co-founder':'Cofondateur','scripter':'Scripteur','animator':'Animateur','developer':'Développeur'};
+  var TM_IC={rb:'<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M6.2 2 22 6.2 17.8 22 2 17.8 6.2 2Zm4.3 7.3-1.2 4.2 4.2 1.2 1.2-4.2-4.2-1.2Z"/></svg>',
+    pf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>'};
+  // on mesure l'avatar sans le vide transparent autour (même calcul que la fiche)
+  function tmBox(i){ try{ var n=90,c=document.createElement('canvas');c.width=c.height=n;var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,n,n);
+    var d=x.getImageData(0,0,n,n).data,t=n,b=0,l=n,r=0; for(var y=0;y<n;y++)for(var z=0;z<n;z++)if(d[(y*n+z)*4+3]>40){t=Math.min(t,y);b=Math.max(b,y+1);l=Math.min(l,z);r=Math.max(r,z+1);}
+    return b>t&&r>l?{t:t/n,b:b/n,l:l/n,r:r/n}:null; }catch(e){ return null; } }
+  function tmFit(i){ var q=i.__q||(i.__q=tmBox(i)); if(!q) return; var h=q.b-q.t,w=q.r-q.l,cx=(q.l+q.r)/2,W=i.parentNode.offsetWidth,K=i.parentNode.offsetHeight; if(!W||!K) return;
+    var H=Math.min((W/K>.75?.86:.78)/h,1.12*(W/K)/w);
+    i.style.height=H*100+'%'; i.style.bottom=(11-(1-q.b)*H*100)+'%'; i.style.translate=(-cx*100)+'% 0'; i.style.transformOrigin=(cx*100)+'% '+(q.b*100)+'%'; }
+  // petite photo : la tête centrée, même taille pour tous (une photo pleine reste comme elle est)
+  function tmHead(i){ var q=tmBox(i); if(!q) return; var h=q.b-q.t,w=q.r-q.l; if(h>.95&&w>.95) return;
+    var bust=q.b>.97,k=Math.max(1,Math.min(bust?.9/h:Math.min(.84/h,.84/w),1.7)),cx=(q.l+q.r)/2,cy=(q.t+q.b)/2,ty=bust?.5-(q.b-.5)*k:(.5-cy)*k;
+    i.style.transform='translate('+((.5-cx)*(bust?1:k)*100)+'%,'+(ty*100)+'%) scale('+k+')'; }
+  function tmImg(src,done){ var i=el('img'); i.alt=''; i.decoding='async'; i.draggable=false; i.crossOrigin='anonymous';
+    i.onload=function(){ if(i.crossOrigin) done(i); }; i.onerror=function(){ if(i.crossOrigin){ i.removeAttribute('crossorigin'); i.src=src; } }; i.src=src; return i; }
   function memberCard(p){
-    var c=el('article','member rev'), ph=el('div','m-photo'); c.__m=p;
-    if(https(p.photo)){ var i=el('img','photo'); i.src=p.photo; i.alt=p.name; i.loading='lazy';
-      if(p.pz!=null && isFinite(+p.pz)){ i.style.objectPosition='center center'; i.style.transformOrigin='center center'; i.style.transform='translate('+(+p.px||0)+'%,'+(+p.py||0)+'%) scale('+(+p.pz)+')'; }
-      ph.appendChild(i); }
-    else { var l=el('img','m-logo'); l.src=logoSrc; l.alt=''; ph.appendChild(l); }
-    if(https(p.profile)||https(p.portfolio)){ var wr=el('div','m-wrap'); wr.appendChild(ph);
-      if(https(p.profile)){ var tg=el('a','tag','Roblox'); tg.href=p.profile; tg.target='_blank'; tg.rel='noopener'; tg.setAttribute('aria-label','Profil Roblox de '+p.name); wr.appendChild(tg); }
-      if(https(p.portfolio)){
-        var pf=el('button','tag tag-pf','Portfolio'); pf.type='button'; pf.setAttribute('aria-expanded','false');
-        var go=el('a','brush m-go','Voir le portfolio'); go.href=p.portfolio; go.target='_blank'; go.rel='noopener';
-        pf.addEventListener('click',function(e){ e.stopPropagation(); var w=this.parentNode, open=!w.classList.contains('open'); closeAllPf(); if(open){ w.classList.add('open'); this.setAttribute('aria-expanded','true'); } });
-        wr.appendChild(pf); wr.appendChild(go);
-      }
-      c.appendChild(wr); } else c.appendChild(ph);
-    var rl=el('span','role',p.role||'Membre'); if(/^#[0-9a-f]{6}$/i.test(p.color||'')) rl.style.color=p.color; c.appendChild(rl); c.appendChild(el('h3',null,p.name)); c.appendChild(el('p','clamp',p.description||''));
+    var f=p.group==='founder', c=el('article','tm '+(f?'tm-f':'tm-m')+' rev'); c.__m=p;
+    c.style.setProperty('--c',/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:'#9292A5');
+    c.appendChild(el('span','tm-face'));
+    var man=p.pz!=null&&isFinite(+p.pz), i;
+    if(f){
+      var st=el('span','tm-st'), inn=el('span','tm-in');
+      if(https(p.full)){ i=tmImg(p.full,function(x){ tmFit(x); if(window.ResizeObserver) new ResizeObserver(function(){ tmFit(x); }).observe(c); }); i.alt='Avatar de '+p.name; }
+      else { i=el('img','tm-cover'); i.alt=p.name; i.src=https(p.photo)?p.photo:logoSrc; }
+      inn.appendChild(i); st.appendChild(inn); c.appendChild(st);
+    } else {
+      var aw=el('span','tm-avw'), av=el('span','tm-av');
+      if(https(p.photo)){ i=man?el('img'):tmImg(p.photo,tmHead); if(man){ i.alt=''; i.src=p.photo; i.style.transform='translate('+(+p.px||0)+'%,'+(+p.py||0)+'%) scale('+(+p.pz)+')'; } }
+      else { i=el('img'); i.alt=''; i.src=logoSrc; i.style.objectFit='contain'; i.style.padding='12px'; }
+      av.appendChild(i); av.appendChild(el('i','tm-gl')); aw.appendChild(av); c.appendChild(aw);
+    }
+    var rl=el('span','tm-role'); rl.appendChild(el('i')); rl.appendChild(document.createTextNode(TM_ROLE[String(p.role||'').trim().toLowerCase()]||p.role||'Membre')); rl.className='tm-role role';
+    var nm=el('h3',null,p.name), lk=el('span','tm-lk');
+    if(https(p.profile)){ var ar=el('a'); ar.href=p.profile; ar.target='_blank'; ar.rel='noopener'; ar.title='Profil Roblox'; ar.setAttribute('aria-label','Profil Roblox de '+p.name); ar.innerHTML=TM_IC.rb+'<span class="tm-tx">Roblox</span>'; ar.classList.add('tm-rb'); lk.appendChild(ar); }
+    if(https(p.portfolio)){ var ap=el('a'); ap.href=p.portfolio; ap.target='_blank'; ap.rel='noopener'; ap.title='Portfolio'; ap.setAttribute('aria-label','Portfolio de '+p.name); ap.innerHTML=TM_IC.pf+'<span class="tm-tx">Portfolio</span>'; lk.appendChild(ap); }
+    if(f){ var mt=el('div','tm-meta'); mt.appendChild(rl); mt.appendChild(nm); c.appendChild(mt); }
+    else { var wh=el('div','tm-who'); wh.appendChild(nm); wh.appendChild(rl); if(p.description) wh.appendChild(el('p','tm-bio clamp',p.description)); c.appendChild(wh); }
+    if(lk.childNodes.length) c.appendChild(lk);
     if(admin) c.appendChild(ctl(function(){ modal('team',p); },function(){ remove('team',p); }));
     return c;
   }
@@ -5808,6 +5923,7 @@ Object.assign(D,{"Rechercher": "Search", "Comment on crée": "How we make them",
 Object.assign(D,{"Nos jeux": "Our games", "Joueurs": "Players", "Créateurs": "Creators", "YouTubeurs · Streamers": "YouTubers · Streamers", "Marques": "Brands", "Entreprises": "Companies", "Sur mesure": "Custom", "Sites · Applis": "Websites · Apps", "Comment on crée nos jeux": "How we make our games", "Comment on travaille": "How we work", "Ta marque, dans Roblox": "Your brand, in Roblox", "Ton site, ton appli": "Your website, your app", "De l’idée à la sortie, puis aux mises à jour : voici comment on fabrique nos jeux, et comment tu peux y participer.": "From the idea to the launch, then the updates: here’s how we make our games, and how you can take part.", "De ton idée au jeu en ligne, puis à ses mises à jour : voici chaque étape, ce qu’on fait et ce qu’on attend de toi.": "From your idea to a live game, then its updates: here’s every step, what we do and what we need from you.", "Jeu sur mesure, événement ou objets à gagner : voici comment on fait entrer ta marque dans Roblox, étape par étape.": "A custom game, an event or items to win: here’s how we bring your brand into Roblox, step by step.", "Un site ou une appli à ton image, rapide et facile à gérer : voici comment on le construit avec toi, étape par étape.": "A website or an app that looks like you, fast and easy to manage: here’s how we build it with you, step by step.", "Ce qu’on fait": "What we do", "Ce que tu peux faire": "What you can do", "Ce que tu fais": "What you do", "Ce que vous faites": "What your team does", "Résultat": "Result", "Voir le détail ↓": "See the details ↓", "Idée": "Idea", "Design": "Design", "Production": "Production", "Lancement": "Launch", "Mises à jour": "Updates", "Suivi et mises à jour": "Follow-up and updates", "Brief": "Brief", "Concept": "Concept", "Bilan": "Report", "Besoin": "Needs", "Maquette": "Mockup", "Développement": "Development", "Mise en ligne": "Going live", "Suivi": "Follow-up", "Tout part d’une idée : la nôtre, ou celle de la communauté.": "It all starts with an idea: ours, or the community’s.", "On écoute vos idées, sur Discord ou en appel": "We listen to your ideas, on Discord or on a call", "On choisit le type de jeu et l’univers": "We pick the type of game and the world", "On imagine ce qui fera revenir les joueurs": "We think about what will bring players back", "Proposer tes idées (Discord ou appel)": "Suggest your ideas (Discord or a call)", "Voter pour le prochain jeu": "Vote for the next game", "Concept choisi": "Concept chosen", "On dessine le jeu avant de le construire : monde, persos, menus.": "We design the game before we build it: world, characters, menus.", "Les images du monde et de l’ambiance": "Pictures of the world and the mood", "Le style des menus et de la boutique": "The style of the menus and the shop", "Le plan du jeu, zone par zone": "The map of the game, zone by zone", "Donner ton avis sur les premiers visuels": "Give your opinion on the first visuals", "Style validé": "Style approved", "L’équipe construit le jeu : build, scripts, interfaces, sons et effets.": "The team builds the game: build, scripts, interfaces, sounds and effects.", "Le jeu avance chaque semaine": "The game moves forward every week", "Des aperçus partagés avec la communauté": "Previews shared with the community", "Des tests internes pour chasser les bugs": "Internal tests to hunt down bugs", "Suivre l’avancée sur Discord": "Follow the progress on Discord", "Postuler pour tester en avant-première": "Apply to test it early", "Jeu prêt à sortir": "Game ready to launch", "Le jeu sort sur Roblox, et on le surveille de près.": "The game comes out on Roblox, and we keep a close eye on it.", "La page Roblox : icône, miniatures, description": "The Roblox page: icon, thumbnails, description", "La mise en ligne et la surveillance en direct": "The release and live monitoring", "Les corrections rapides si besoin": "Quick fixes if needed", "Jouer dès la sortie": "Play on day one", "Mettre le jeu en favori": "Add the game to your favorites", "Signaler les bugs": "Report bugs", "Jeu en ligne": "Game live", "Un bon jeu, ça vit : on continue de l’améliorer avec vous.": "A good game keeps living: we keep improving it with you.", "Des nouveautés régulières : zones, objets, événements": "Regular new content: zones, items, events", "Des événements spéciaux": "Special events", "On lit tous vos retours": "We read all your feedback", "Envoyer tes retours": "Send your feedback", "Participer aux événements": "Join the events", "Un jeu qui grandit avec sa communauté": "A game that grows with its community", "Rejoins la communauté": "Join the community", "Joue à nos jeux, donne ton avis et suis nos prochains projets.": "Play our games, share your opinion and follow our next projects.", "Voir nos jeux": "See our games", "On fait connaissance et on transforme ton idée en vrai concept de jeu.": "We get to know each other and turn your idea into a real game concept.", "Un appel pour comprendre ta chaîne et ta communauté": "A call to understand your channel and your community", "Le concept du jeu : type, univers, ce qui fera revenir les joueurs": "The game concept: type, world, what will bring players back", "Un devis clair : prix, délais, partage des revenus": "A clear quote: price, timing, revenue share", "Nous parler de ta communauté": "Tell us about your community", "Partager tes idées et tes envies": "Share your ideas and wishes", "Valider le concept": "Approve the concept", "Concept et devis validés": "Concept and quote approved", "On dessine le jeu avant de le construire : décors, persos, interfaces.": "We design the game before we build it: scenery, characters, interfaces.", "Des images du monde et de l’ambiance": "Images of the world and its mood", "Un plan du jeu, zone par zone": "A map of the game, zone by zone", "Donner ton avis sur chaque visuel": "Give your opinion on every visual", "Envoyer ton logo, tes couleurs, tes mascottes": "Send your logo, your colors, your mascots", "Maquettes validées": "Mockups approved", "Des versions de test à essayer en avant-première": "Test versions to try early", "Tu suis tout sur Discord ou en appel": "You follow everything on Discord or on calls", "Tester les versions": "Test the versions", "Dire ce qui te plaît ou pas": "Say what you like or don’t", "Préparer le teasing sur ta chaîne": "Prepare the teasing on your channel", "On sort le jeu ensemble, au bon moment, devant ta communauté.": "We launch the game together, at the right time, in front of your community.", "Annoncer la sortie : vidéo, live, réseaux": "Announce the launch: video, live, socials", "Jouer avec ta communauté le jour J": "Play with your community on launch day", "Un jeu qui marche, c’est un jeu qui vit : on continue avec toi.": "A game that works is a game that lives: we keep going with you.", "Des mises à jour régulières : contenus, événements": "Regular updates: content, events", "Tes chiffres chaque mois : visites, joueurs, Robux": "Your numbers every month: visits, players, Robux", "Des idées d’événements à faire avec tes vidéos": "Event ideas to do with your videos", "Partager les retours de tes fans": "Share your fans’ feedback", "Créer du contenu sur le jeu": "Make content about the game", "Ta part des revenus, chaque mois": "Your share of the revenue, every month", "On lance ton jeu ?": "Shall we launch your game?", "Parle-nous de ta chaîne et de ton idée, on te répond sous quelques jours.": "Tell us about your channel and your idea, we’ll reply within a few days.", "Nous contacter": "Contact us", "On comprend ta marque, ton public et ce que tu veux obtenir.": "We get to know your brand, your audience and what you want to achieve.", "Un appel pour parler de tes objectifs": "A call to talk about your goals", "Le bon format : jeu, événement, objets": "The right format: game, event, items", "Un devis clair : prix, délais, chiffres visés": "A clear quote: price, timing, target numbers", "Présenter la marque et ses objectifs": "Present the brand and its goals", "Partager ta charte graphique": "Share your brand guidelines", "Valider le format et le devis": "Approve the format and the quote", "Projet et devis validés": "Project and quote approved", "On imagine une expérience que les joueurs ont envie de vivre, pas une pub.": "We imagine an experience players want to live, not an ad.", "Le concept de jeu autour de ton univers": "The game concept around your world", "Les premiers visuels et l’ambiance": "The first visuals and the mood", "Où et comment la marque apparaît": "Where and how the brand shows up", "Le faire valider en interne si besoin": "Get it approved internally if needed", "Concept validé": "Concept approved", "L’équipe construit l’expérience, en respectant ta marque et les règles de Roblox.": "The team builds the experience, respecting your brand and Roblox’s rules.", "Le projet avance chaque semaine": "The project moves forward every week", "Des versions de test à essayer": "Test versions to try", "Le respect des règles publicitaires de Roblox": "Following Roblox’s advertising rules", "Valider les éléments de marque": "Approve the brand elements", "Expérience prête": "Experience ready", "On lance l’expérience et on donne envie aux joueurs de venir.": "We launch the experience and make players want to come.", "La page Roblox et ses visuels": "The Roblox page and its visuals", "Le lancement avec des créateurs ou un événement": "The launch with creators or an event", "Communiquer sur tes réseaux": "Post about it on your socials", "Relayer le lancement": "Share the launch", "Expérience en ligne": "Experience live", "Tu sais exactement ce que la campagne a donné.": "You know exactly what the campaign achieved.", "Les chiffres : visites, joueurs, temps de jeu": "The numbers: visits, players, playtime", "Les moments forts de la campagne": "The highlights of the campaign", "Nos idées pour la suite": "Our ideas for what’s next", "Lire le bilan": "Read the report", "Décider de la suite avec nous": "Decide what’s next with us", "Un bilan clair et chiffré": "A clear report with numbers", "Parlons de ta marque": "Let’s talk about your brand", "Raconte-nous ton projet, on te répond sous quelques jours.": "Tell us about your project, we’ll reply within a few days.", "On comprend ce que tu veux faire, et pour qui.": "We understand what you want to make, and for whom.", "Un appel pour cerner ton projet": "A call to pin down your project", "La liste des pages et des fonctions": "The list of pages and features", "Un devis clair : prix et délais": "A clear quote: price and timing", "Expliquer ton projet": "Explain your project", "Montrer des sites que tu aimes": "Show websites you like", "Valider le devis": "Approve the quote", "Devis validé": "Quote approved", "On dessine les écrans avant de coder, sur PC et sur téléphone.": "We design the screens before coding, on desktop and on mobile.", "Les maquettes de chaque page": "The mockups of every page", "Le style : couleurs, polices, animations": "The style: colors, fonts, animations", "Les retouches jusqu’à ce que ça te plaise": "Tweaks until you love it", "Envoyer ton logo et tes textes": "Send your logo and your texts", "Valider les maquettes": "Approve the mockups", "On construit le site ou l’appli, propre et rapide.": "We build the website or the app, clean and fast.", "Le site ou l’appli, page par page": "The website or the app, page by page", "Un lien de test pour suivre l’avancée": "A test link to follow the progress", "Un panneau pour tout modifier toi-même": "A panel to edit everything yourself", "Tester sur ton téléphone et ton PC": "Test it on your phone and your computer", "Dire ce qui ne va pas": "Say what’s wrong", "Version prête à sortir": "Version ready to launch", "On met ton site ou ton appli en ligne, et on vérifie que tout marche.": "We put your website or app online, and check that everything works.", "La mise en ligne et ton nom de domaine": "Going live and your domain name", "Les tests finaux sur tous les écrans": "Final tests on every screen", "Une prise en main pour tout gérer": "A walkthrough to manage everything", "Valider la version finale": "Approve the final version", "Partager ton site": "Share your website", "Site ou appli en ligne": "Website or app live", "On reste là après la sortie.": "We stay around after the launch.", "Les corrections si besoin": "Fixes if needed", "Les nouvelles pages ou fonctions": "New pages or features", "Les mises à jour de sécurité": "Security updates", "Nous dire ce que tu veux ajouter": "Tell us what you want to add", "Un site qui reste à jour": "A website that stays up to date", "Un projet de site ou d’appli ?": "A website or app project?", "Dis-nous ce que tu veux créer, on te répond sous quelques jours.": "Tell us what you want to make, we’ll reply within a few days.", "Demander un devis": "Ask for a quote", "⏱ Quelques semaines": "⏱ A few weeks", "⏱ 1 à 2 semaines": "⏱ 1–2 weeks", "⏱ 1 à 3 mois": "⏱ 1–3 months", "⏱ Le jour J": "⏱ Launch day", "⏱ Ensuite": "⏱ Afterwards", "⏱ 1 semaine": "⏱ 1 week", "⏱ 3 à 8 semaines": "⏱ 3–8 weeks", "⏱ Après la campagne": "⏱ After the campaign", "⏱ Quelques jours": "⏱ A few days", "⏱ 2 à 6 semaines": "⏱ 2–6 weeks"});
 /* formulaire « Postuler » : boutons, bulle « Obligatoire », messages d'erreur */
 Object.assign(D,{"(en PDF)":"(PDF)","Ajouter mon CV":"Add my CV","Retirer le CV":"Remove the CV","Ajoute ton CV (en PDF).":"Add your CV (PDF).","Le CV doit être un fichier PDF.":"Your CV must be a PDF file.","Le CV est trop lourd (5 Mo maximum).":"Your CV is too large (5 MB max).","Une des images est trop lourde (5 Mo maximum).":"One of the images is too large (5 MB max).","Les fichiers sont trop lourds en tout : retires-en un.":"The files are too large in total: remove one.","Donne-nous ton adresse e-mail pour qu’on puisse te répondre.":"Give us your email so we can reply.","Qu’est-ce qui te ressemble le plus ?":"Which one sounds most like you?","Ne pas remplir":"Leave empty","Obligatoire":"Required","obligatoire":"required","PDF · 5 Mo maximum":"PDF · 5 MB max"});
+Object.assign(D,{"Cofondateur":"Co-founder","Scripteur":"Scripter","Animateur":"Animator","Développeur":"Developer","Membre":"Member","Profil Roblox":"Roblox profile"});
 var R={},k;for(k in D)R[D[k]]=k;
 window.gsDescTr=function(list){ // textes traduits par le worker (champ_en pour un texte français, champ_fr pour un texte anglais) : jeux, actus, offres, équipe
     var o={}, sp=/\n{2,}|\r\n\r\n/, nl=function(t){ return t.replace(/[ \t]*\n\s*/g,'\n'); }, x;
@@ -6272,7 +6388,7 @@ apply();
     pb.type='button'; nb.type='button'; pb.setAttribute('aria-label','Précédent'); nb.setAttribute('aria-label','Suivant');
     pb.innerHTML=ARR_L; nb.innerHTML=ARR_R; ar.appendChild(pb); ar.appendChild(nb);
     host.appendChild(ar);
-    function upd(){ var max=rail.scrollWidth-rail.clientWidth; ar.classList.toggle('show',max>4); pb.disabled=rail.scrollLeft<=16; nb.disabled=rail.scrollLeft>=max-8; }
+    function upd(){ var max=rail.scrollWidth-rail.clientWidth; ar.classList.add('show'); pb.disabled=rail.scrollLeft<=16; nb.disabled=rail.scrollLeft>=max-8; }
     function step(d){ rail.scrollBy({left:d*rail.clientWidth*.8,behavior:calm?'auto':'smooth'}); }
     pb.addEventListener('click',function(){ step(-1); }); nb.addEventListener('click',function(){ step(1); });
     rail.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd);
@@ -7262,10 +7378,10 @@ apply();
     var H=Math.min((W/K>.75?.86:.78)/h,1.12*(W/K)/w);
     i.style.height=H*100+'%'; i.style.bottom=(11-(1-q.b)*H*100)+'%'; i.style.translate=(-cx*100)+'% 0'; i.style.transformOrigin=(cx*100)+'% '+(q.b*100)+'%';
   }
-  function deco(){ [].forEach.call(document.querySelectorAll('.tgrp .member'),function(c){
+  function deco(){ [].forEach.call(document.querySelectorAll('.tgrp .member,.tgrp .tm'),function(c){
     var m=c.__m; if(!m||c.__rk) return; c.__rk=1;
     var w=c.querySelector('.m-wrap')||c;
-    if(https(m.full)){
+    if(https(m.full)&&!c.classList.contains('tm')){
       var b=el('div','rk-av'),q=el('div','rk-avin'),i=el('img');
       i.alt='';i.draggable=false;i.decoding='async';i.crossOrigin='anonymous';
       i.onload=function(){ c.classList.add('rk-full'); fit(i); };
@@ -7286,7 +7402,7 @@ apply();
     var o=el('div');o.id='rk-mf';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',m.name);
     var b=el('div','bx'),bi=el('div','bi'),l=el('div','lf'),r=el('div','rt'),i=el('img'); i.alt='';
     function head(){ i.onload=i.onerror=null; i.removeAttribute('crossorigin'); i.removeAttribute('style'); i.className='hs'; if(https(m.photo)) i.src=m.photo; else i.remove(); }
-    if(https(m.full)&&c.classList.contains('rk-full')){ i.crossOrigin='anonymous'; i.onload=function(){fit(i,1);}; i.onerror=head; i.src=m.full; } else head();
+    if(https(m.full)&&(c.classList.contains('rk-full')||c.classList.contains('tm-f'))){ i.crossOrigin='anonymous'; i.onload=function(){fit(i,1);}; i.onerror=head; i.src=m.full; } else head();
     if(i.className!=='hs'||https(m.photo)) l.appendChild(i);
     var x=el('button','brush rk-sec rk-tx x');x.type='button';x.setAttribute('aria-label',EN()?'Close':'Fermer');
     x.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
